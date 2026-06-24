@@ -1,0 +1,24 @@
+{
+  "name": "reservity-form-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend que recibe el formulario de onboarding de Reservity, genera un PDF con las respuestas, guarda los archivos adjuntos en disco y expone el servidor local via ngrok.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tunnel": "node tunnel.js",
+    "dev:tunnel": "concurrently \"node server.js\" \"node tunnel.js\"",
+    "sync-env": "node syncEnv.js"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^2.2.0",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

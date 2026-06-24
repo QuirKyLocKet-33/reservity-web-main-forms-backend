@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070e" />
+  <title>Configuración de tu IA — Reservity</title>
+  <link rel="icon" href="/assets/reservity-logo.svg?v=1" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* ===== Extensiones específicas del formulario ===== */
+    /* Variables, tipografía, colores, radios y sombras vienen de /style.css
+       (mismo sistema que la landing page). Aquí solo lo que el formulario
+       necesita y la landing page no tiene: progreso, preguntas, schedule grid. */
+    :root {
+      --form-radius-xl: 22px;
+    }
+
+    html { scroll-behavior: smooth; min-height: 100%; }
+    body { min-height: 100vh; overflow-x: hidden; }
+
+    /* ===== Background: un solo glow, atmósfera, no decoración por defecto ===== */
+    .page-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .glow {
+      position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.6;
+    }
+    .glow-1 {
+      width: 560px; height: 420px; top: -160px; left: -120px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%);
+      animation: glowFloat 14s ease-in-out infinite;
+    }
+    @keyframes glowFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(24px,16px) scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glow-1 { animation: none; }
+    }
+
+    /* ===== Layout ===== */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 720px; margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* ===== Header ===== */
+    .form-header {
+      text-align: center; padding: 2rem 0 1.5rem;
+    }
+    .logo-row {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      overflow: visible;
+      margin-bottom: 1.5rem;
+    }
+    .collab-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .collab-brand svg { flex-shrink: 0; }
+    .collab-brand span {
+      font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .form-header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .form-header p {
+      color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;
+      max-width: 500px; margin: 0 auto;
+    }
+
+    /* ===== Progress ===== */
+    .progress-area {
+      margin-bottom: 2rem;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.5rem; font-size: 0.8rem; color: var(--text-dim);
+    }
+    .progress-info .section-label {
+      color: var(--primary); font-weight: 600;
+    }
+    .progress-bar-track {
+      height: 4px; background: var(--bg-muted); border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: var(--radius-full);
+      background: linear-gradient(90deg, #6366f1, #34d399);
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+      width: 0%;
+    }
+
+    /* ===== Card container ===== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2rem;
+      flex: 1;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(129,140,248,0.3), transparent);
+    }
+
+    /* ===== Section header ===== */
+    .section-header {
+      text-align: center; margin-bottom: 2rem;
+      animation: fadeSlideIn 0.4s ease;
+    }
+    .section-header h2 {
+      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .section-header p {
+      font-size: 0.82rem; color: var(--text-dim);
+    }
+
+    /* ===== Question ===== */
+    .question-area {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .question-slide {
+      animation: fadeSlideIn 0.35s ease;
+    }
+    .question-number {
+      font-size: 0.75rem; font-weight: 600; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+    }
+    .question-text {
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem; line-height: 1.35; color: var(--text);
+    }
+    .optional-tag {
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.7rem; font-weight: 600; color: var(--text-dim);
+      letter-spacing: 0; margin-left: 0.4rem; vertical-align: middle;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Inputs ===== */
+    .input-wrap { position: relative; }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 0.7rem 0.9rem;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text); font-family: inherit;
+      font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--text-dim);
+    }
+    .form-textarea {
+      resize: vertical; min-height: 120px; line-height: 1.6;
+    }
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-select option {
+      background: var(--bg-muted); color: var(--text);
+    }
+
+    /* Radio / Checkbox options: comparten estilo con .form-input en reposo,
+       y usan un check (no un radio-dot) consistente con .pc-features li.ok */
+    .options-grid {
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .option-btn {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s;
+      font-size: 0.95rem; color: var(--text-muted);
+    }
+    .option-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--text);
+    }
+    .option-btn .check-mark {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid var(--text-dim);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: border-color 0.2s, background 0.2s;
+    }
+    .option-btn .check-mark svg {
+      width: 12px; height: 12px; opacity: 0; transition: opacity 0.15s;
+    }
+    .option-btn.selected .check-mark {
+      border-color: var(--primary); background: var(--primary);
+    }
+    .option-btn.selected .check-mark svg {
+      opacity: 1; stroke: #fff;
+    }
+    .option-btn.checkbox-option .check-mark {
+      border-radius: 6px;
+    }
+    .checkbox-other-input {
+      margin-top: 0.4rem;
+    }
+
+    /* ===== Business type cards ===== */
+    .type-cards {
+      display: flex; flex-direction: column; gap: 0.85rem;
+      margin: 1.6rem 0 1.8rem;
+      text-align: left;
+    }
+    .type-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.2rem;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .type-card:hover {
+      border-color: var(--border-active);
+      background: var(--bg-muted);
+      transform: translateY(-1px);
+    }
+    .type-card .type-icon {
+      flex-shrink: 0; width: 48px; height: 48px;
+      border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;
+      color: var(--primary);
+      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.2);
+    }
+    .type-card .type-icon svg { width: 24px; height: 24px; }
+    .type-card .type-text { flex: 1; }
+    .type-card .type-label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .type-card .type-desc {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;
+    }
+    .type-card .type-arrow {
+      flex-shrink: 0; width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--primary); background: rgba(99,102,241,0.1);
+      transition: transform 0.2s ease;
+    }
+    .type-card .type-arrow svg { width: 16px; height: 16px; }
+    .type-card:hover .type-arrow { transform: translateX(2px); }
+
+    .link-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .link-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .link-row .link-icon {
+      position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim); pointer-events: none;
+      display: flex; line-height: 1;
+    }
+    .link-row .link-icon svg { width: 14px; height: 14px; }
+    .link-row .form-input {
+      padding-left: 2.4rem;
+      width: 100%;
+    }
+    .link-add {
+      align-self: flex-end;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .link-add:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-muted);
+    }
+
+    /* ===== File upload (imagen/PDF) ===== */
+    .file-upload-slot { margin-top: 0.7rem; }
+    .file-upload-wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+    .file-chip-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.4rem 0.7rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .file-chip-remove {
+      background: none; border: none; color: var(--text-dim);
+      font-size: 1rem; line-height: 1; cursor: pointer; padding: 0;
+    }
+    .file-chip-remove:hover { color: var(--text); }
+    .file-upload-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.6rem 0.95rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .file-upload-btn:hover { border-color: var(--border-hover); background: var(--bg-muted); }
+    .file-upload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== Day schedule grid ===== */
+    .schedule-grid {
+      display: grid; gap: 0.6rem;
+    }
+    .schedule-row {
+      display: grid; grid-template-columns: 100px 1fr; gap: 0.75rem;
+      align-items: center;
+    }
+    .schedule-row .day-label {
+      font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+    }
+    .schedule-row .form-input {
+      font-size: 0.85rem; padding: 0.65rem 0.8rem;
+    }
+
+    /* ===== Navigation buttons =====
+       Usa .btn / .btn-primary / .btn-ghost reales de style.css.
+       Solo .btn-submit (variante verde) no existe ahí porque la landing
+       page no tiene un botón de éxito; se define aquí como extensión. */
+    .nav-buttons {
+      display: flex; gap: 0.75rem; margin-top: 2rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    .nav-buttons .btn-primary, .nav-buttons .btn-submit { flex: 1; }
+    .btn-submit {
+      background: linear-gradient(135deg, #059669, #34d399);
+      box-shadow: 0 4px 14px rgba(52,211,153,0.3);
+    }
+    .btn-submit:hover {
+      box-shadow: 0 6px 22px rgba(52,211,153,0.38);
+      transform: translateY(-1px);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled {
+      opacity: 0.5; cursor: not-allowed; transform: none !important;
+      box-shadow: none;
+    }
+
+    /* ===== Success screen ===== */
+    .success-screen {
+      text-align: center; padding: 3rem 1rem;
+      animation: fadeSlideIn 0.5s ease;
+    }
+    .success-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(52,211,153,0.15), rgba(52,211,153,0.05));
+      border: 2px solid rgba(52,211,153,0.3);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem; color: var(--green);
+    }
+    .success-icon svg { width: 32px; height: 32px; }
+    .success-screen h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.6rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text);
+    }
+    .success-screen p {
+      color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;
+      max-width: 420px; margin: 0 auto;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .wrapper { padding: 1rem 1rem 3rem; }
+      .card { padding: 1.5rem 1.25rem; border-radius: var(--radius-lg); }
+      .question-text { font-size: 1.05rem; }
+      .schedule-row { grid-template-columns: 80px 1fr; }
+      .nav-buttons { flex-direction: column-reverse; }
+      .nav-buttons .btn-ghost { width: 100%; justify-content: center; }
+    }
+
+    /* ===== Intro overlays ===== */
+    .intro-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(7,7,14,0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      opacity: 1; transition: opacity 0.5s ease;
+    }
+    .intro-overlay.hidden {
+      opacity: 0; pointer-events: none;
+    }
+    .intro-card {
+      max-width: 520px; width: 90%; text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      animation: introPopIn 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .intro-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--green), transparent);
+    }
+    @keyframes introPopIn {
+      from { opacity: 0; transform: scale(0.88) translateY(30px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .intro-card h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 0.75rem; color: var(--text);
+    }
+    .intro-card p {
+      color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .intro-card p strong {
+      color: var(--text); font-weight: 600;
+    }
+    .intro-card .collab-logos {
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .intro-card .collab-logos img {
+      height: 54px; width: auto; object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(20,18,40,0.4));
+    }
+    .intro-card .collab-logos .intro-x {
+      font-size: 1.8rem; font-weight: 400; color: var(--text-dim); opacity: 0.85;
+    }
+    .intro-card .collab-logos .intro-brand {
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .intro-card .collab-logos .intro-brand span {
+      font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* slide 2 features list */
+    .intro-features {
+      text-align: left; margin: 1.2rem 0 1.8rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .intro-feature {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;
+    }
+    .intro-feature .feat-icon-wrap { width: 36px; height: 36px; border-radius: var(--radius-md); }
+    .intro-feature .feat-icon-wrap svg { width: 18px; height: 18px; }
+    .intro-feature strong { color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section-header, .question-slide, .success-screen, .intro-card,
+      .type-card, .price-card, .btn, .animate-on-scroll {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-form-api-base="http://localhost:3000">
+
+  <!-- ===== Overlay 1: Business type selector ===== -->
+  <div class="intro-overlay" id="introSlide1">
+    <div class="intro-card">
+      <div class="collab-logos">
+        <div class="intro-brand">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg2)"/><path d="M9 11h14M9 16h9M9 21h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="21" r="3.5" fill="#34d399"/><defs><linearGradient id="lg2" x1="1" y1="1" x2="31" y2="31"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs></svg>
+          <span>Reservity</span>
+        </div>
+      </div>
+      <h2>¿Qué tipo de negocio tienes?</h2>
+      <p>Con esto adaptamos las preguntas que siguen para entrenar a tu IA con lo que realmente necesita tu negocio.</p>
+
+      <div class="type-cards" id="typeCards"></div>
+    </div>
+  </div>
+
+  <!-- ===== Overlay 2: Info slide ===== -->
+  <div class="intro-overlay hidden" id="introSlide2">
+    <div class="intro-card">
+      <h2>Antes de comenzar</h2>
+      <p>A continuación te haremos una serie de preguntas sobre tu negocio. Con tus respuestas, entrenaremos un <strong>asistente de IA personalizado</strong> que atenderá a tus clientes como lo harías tú.</p>
+
+      <div class="intro-features">
+        <div class="intro-feature">
+          <div class="feat-icon-wrap fi-indigo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/><path d="M8.5 9.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M3 20a9 9 0 0 1 18 0"/></svg></div>
+          <div><strong>Inteligencia a tu medida</strong><br>La IA aprenderá tus horarios, políticas, catálogo y estilo de atención para responder con precisión.</div>
+        </div>
+        <div class="intro-feature">
+          <div class="feat-icon-wrap fi-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+          <div><strong id="introTimeEstimate">~10 minutos</strong><br>Son <span id="introQuestionCount">--</span> preguntas cortas. Puedes avanzar a tu ritmo; recomendamos completar en una sola sesión.</div>
+        </div>
+        <div class="intro-feature">
+          <div class="feat-icon-wrap fi-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></div>
+          <div><strong>Información segura</strong><br>Tus datos se envían directamente a nuestro equipo y se usan exclusivamente para configurar tu asistente.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-submit btn-lg" style="width:100%;justify-content:center;" onclick="dismissIntro()">
+        Comenzar formulario
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="page-bg">
+    <div class="glow glow-1"></div>
+  </div>
+
+  <div class="wrapper" style="display:none" id="mainWrapper">
+    <!-- Header -->
+    <header class="form-header">
+      <div class="logo-row">
+        <div class="collab-brand">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg1)" />
+            <path d="M9 11h14M9 16h9M9 21h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="22" cy="21" r="3.5" fill="#34d399"/>
+            <defs>
+              <linearGradient id="lg1" x1="1" y1="1" x2="31" y2="31">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>Reservity</span>
+        </div>
+      </div>
+        <p>Completa este formulario para configurar tu asistente de IA. Tómate tu tiempo; recomendamos completar en una sola sesión.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-info">
+        <span class="section-label" id="sectionLabel">Información General</span>
+        <span id="progressCount">1 / 74</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <div id="questionContainer"></div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="btnBack" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Atrás
+        </button>
+        <button class="btn btn-primary" id="btnNext" onclick="goNext()">
+          Siguiente
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Formulario persistente para emailjs.sendForm() =====
+       Vive fuera de #questionContainer (que se reescribe en cada pregunta)
+       para que los <input type="file"> con archivos ya seleccionados nunca
+       se destruyan al avanzar/retroceder. Los campos ocultos se llenan justo
+       antes de enviar (ver submitForm). -->
+  <form id="emailForm" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+    <input type="hidden" name="to_email" id="hiddenToEmail" />
+    <input type="hidden" name="empresa" id="hiddenEmpresa" />
+    <input type="hidden" name="email_cliente" id="hiddenContacto" />
+    <input type="hidden" name="fecha" id="hiddenFecha" />
+    <textarea name="archivos_adjuntos" id="hiddenResumen"></textarea>
+    <div id="persistentFileInputs"></div>
+  </form>
+
+  <!-- Config de entorno del backend (generado desde .env — no editar a mano,
+       ver backend/utils/frontendEnv.js). Define window.RESERVITY_FORM_API_BASE. -->
+  <script src="./env.js"></script>
+
+<script>
+/* ===============================================================
+   RESERVITY — Formulario general de onboarding (dinámico)
+=============================================================== */
+
+/* ================================================================
+  ╔═══════════════════════════════════════════════════════════════╗
+  ║                   EMAIL CONFIG                               ║
+  ║  Cambia solo estos valores para configurar los correos.      ║
+  ╚═══════════════════════════════════════════════════════════════╝
+
+  Variables que recibe el template del DUEÑO (ownerTemplateId):
+    {{empresa}}             → Nombre del negocio (c1)
+    {{email_cliente}}       → Teléfono / WhatsApp    (c5 o c6)
+    {{fecha}}               → Fecha y hora de envío
+    {{archivos_adjuntos}}   → Todas las preguntas y respuestas
+    {{to_email}}            → ownerEmail (para que EmailJS sepa a quién enviar)
+
+  NOTA: clientEmailQuestionId está en null porque el formulario
+  no tiene campo de email del cliente. Si lo agregas, pon el id aquí.
+
+  NOTA SOBRE ARCHIVOS: el correo del dueño se envía con emailjs.sendForm()
+  (no send()) para poder adjuntar de verdad las imágenes/PDF que el cliente
+  suba en preguntas como el menú o los documentos de entrenamiento. No
+  necesitas configurar nada especial en EmailJS para que esto funcione.
+================================================================ */
+const EMAIL_CONFIG = {
+  publicKey:              'QBcC7onhkuiMlaIYv',   // ← tu public key de EmailJS
+  serviceId:              'service_82833',       // ← tu service ID de EmailJS
+  ownerTemplateId:        'template_33828',      // ← template que recibe el dueño (tú)
+  clientTemplateId:       '',                      // ← template de confirmación al cliente (opcional)
+  ownerEmail:             'reservitysm2@outlook.es', // ← correo donde recibes el formulario
+  clientEmailQuestionId:  null,                    // ← id de la pregunta con email del cliente (null = no enviar)
+  projectName:            'Reservity Onboarding',
+};
+/* ================================================================
+  FIN EMAIL CONFIG
+================================================================ */
+
+/* ================================================================
+  BACKEND CONFIG — URL del servidor Express que genera el PDF
+  profesional y guarda los archivos adjuntos en disco (ver backend/).
+
+  Se lee de window.RESERVITY_FORM_API_BASE (definido en env.js, generado
+  automáticamente desde .env -> API_URL cada vez que corres
+  "npm run dev:tunnel" o "npm run sync-env" dentro de backend/), siguiendo
+  el mismo patrón que ya usa este repo para RESERVITY_META_AUTH_BASE.
+  También se puede forzar con data-form-api-base="https://..." en <body>.
+================================================================ */
+const FORM_API_BASE = (document.body.dataset.formApiBase || window.RESERVITY_FORM_API_BASE || 'http://localhost:3000').trim().replace(/\/$/, '');
+const FORM_API_URL = `${FORM_API_BASE}/api/submit-form`;
+
+/* ================================================================
+  TIPOS DE NEGOCIO — tarjetas del primer overlay
+================================================================ */
+const BUSINESS_TYPES = [
+  { id: 'restaurante', label: 'Restaurante', desc: 'Reservas de mesa, menú y servicio en sala',
+    iconPath: '<path d="M7 2v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2V2"/><path d="M9 10v12"/><path d="M17 2v8a2 2 0 0 1-2 2"/><path d="M17 14v8"/>' },
+  { id: 'hotel', label: 'Hotel u Hospedaje', desc: 'Reservas de habitación, check-in y check-out',
+    iconPath: '<path d="M3 18v-8a2 2 0 0 1 2-2h2v6"/><path d="M3 18h18"/><path d="M21 18v-4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/><path d="M3 21v-2"/><path d="M21 21v-2"/>' },
+  { id: 'servicios', label: 'Servicios y Citas', desc: 'Spas, consultorios, salones, talleres y otros negocios con agenda',
+    iconPath: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/>' },
+];
+
+/* ================================================================
+  PREGUNTAS COMUNES — iguales para los 3 tipos de negocio
+================================================================ */
+const COMMON_SECTIONS = [
+  { title: 'Identidad y Contacto', desc: 'Datos básicos de tu negocio', range: [0, 8] },
+  { title: 'Operación Básica', desc: 'Horarios y métodos de pago', range: [9, 11] },
+  { title: 'Reservas y Citas', desc: 'Confirmación, recordatorios y anticipos', range: [12, 14] },
+  { title: 'Configuración de la IA', desc: 'Comportamiento de tu asistente virtual', range: [15, 22] },
+  { title: 'Preguntas Frecuentes', desc: 'FAQs, objeciones y errores comunes', range: [23, 26] },
+];
+
+const COMMON_QUESTIONS = [
+  // — Identidad y Contacto (0-9)
+  { id:'c1',  q:'Nombre de tu negocio o marca', type:'text', placeholder:'Ej. Mi Negocio' },
+  { id:'c2',  q:'Dirección completa (calle, número, colonia, ciudad y código postal)', type:'textarea', placeholder:'Ej. Av. Hidalgo 123, Col. Centro, Tampico, Tamps. CP 89000' },
+  { id:'c3',  q:'Referencias para llegar (ej. frente a..., dentro de..., junto a...)', type:'text', placeholder:'Ej. Frente al parque central, junto a Starbucks' },
+  { id:'c4',  q:'Link de Google Maps de la ubicación', type:'text', placeholder:'https://maps.google.com/...', optional:true },
+  { id:'c5',  q:'Teléfono principal de contacto', type:'text', placeholder:'Ej. 833 123 4567' },
+  { id:'c6',  q:'Número de WhatsApp para clientes', type:'text', placeholder:'Ej. 833 123 4567' },
+  { id:'c7',  q:'¿Qué canales de mensajería usas?', type:'checkbox', options:['WhatsApp','Facebook','Instagram'], allowOther:true },
+  { id:'c8',  q:'Links de redes sociales oficiales', type:'text', placeholder:'https://instagram.com/...' },
+  { id:'c9',  q:'¿Cuentas con más de una sucursal?', type:'select', options:['No, solo una sucursal','Sí, tenemos varias'],
+    reveal: { triggerValue:'Sí, tenemos varias', placeholder:'Sucursal 1: ...\nSucursal 2: ...' } },
+
+  // — Operación Básica (10-12)
+  { id:'c11', q:'Horarios de atención por día', type:'schedule', days:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'] },
+  { id:'c12', q:'¿Existen horarios especiales en días festivos o temporada alta?', type:'textarea', placeholder:'Ej. En Navidad cerramos a las 18:00...' },
+  { id:'c13', q:'Métodos de pago aceptados', type:'text', placeholder:'Ej. Efectivo, tarjeta, transferencia, QR...' },
+
+  // — Reservas y Citas (13-15)
+  { id:'c14', q:'¿Cómo se le confirma la reserva o cita al cliente?', type:'select', options:['WhatsApp','Correo','Llamada','Confirmación automática en el momento'] },
+  { id:'c15', q:'¿Se envían recordatorios antes de la reserva/cita? ¿Con cuánto tiempo de anticipación?', type:'text', placeholder:'Ej. Sí, 24 horas antes por WhatsApp' },
+  { id:'c16', q:'¿Se requiere algún anticipo para confirmar?', type:'select', options:['No','Sí, siempre','Solo en algunos casos'] },
+
+  // — Configuración de la IA (16-23)
+  { id:'c17', q:'¿Qué nombre quieres para la IA de tu negocio?', type:'text', placeholder:'Ej. Luna, Boti, Mia' },
+  { id:'c18', q:'¿Cómo debe comportarse? (tono, formalidad, personalidad)', type:'textarea', placeholder:'Ej. Cercana y cálida, tuteando al cliente, con emojis moderados...' },
+  { id:'c19', q:'¿La IA puede confirmar reservas/citas directamente o requiere validación humana?', type:'select', options:['Puede confirmar directamente','Requiere validación humana','Depende del caso'] },
+  { id:'c20', q:'Datos obligatorios que la IA debe pedir para generar una reserva/cita', type:'textarea', placeholder:'Ej. Nombre completo, teléfono, número de personas, fecha, hora' },
+  { id:'c21', q:'Reglas de oro: ¿qué cosas NUNCA debe decir la IA?', type:'textarea', placeholder:'Ej. Nunca prometer descuentos no autorizados, no inventar disponibilidad...' },
+  { id:'c22', q:'¿Qué idiomas debe dominar la IA?', type:'text', placeholder:'Ej. Español e inglés' },
+  { id:'c23', q:'¿A quién debe escalar la IA cuando no pueda resolver algo? (nombre/rol/contacto)', type:'text', placeholder:'Ej. Gerente Juan Pérez, WhatsApp 833 123 4567' },
+  { id:'c24', q:'¿En qué horario hay un humano disponible para ese escalamiento?', type:'text', placeholder:'Ej. Lunes a sábado de 9:00 a 19:00' },
+
+  // — Preguntas Frecuentes (24-27)
+  { id:'c25', q:'Escribe 5 a 10 preguntas frecuentes que te hacen tus clientes, junto con la respuesta ideal para cada una', type:'textarea', placeholder:'1. ¿Tienen estacionamiento?\n   Respuesta: Sí, contamos con estacionamiento propio.\n\n2. ...' },
+  { id:'c26', q:'Objeciones comunes de tus clientes y cómo debe responderlas la IA', type:'textarea', placeholder:'Ej. "Está muy caro para lo que ofrece": destacar la ubicación, las amenidades y el servicio incluido en el precio.' },
+  { id:'c27', q:'Errores comunes de los clientes al reservar y datos que deben manejarse con cuidado', type:'textarea', placeholder:'Ej. Confundir horarios AM/PM, alergias alimentarias, datos personales...' },
+  { id:'c28', q:'¿Algo más que la IA deba saber sobre tu negocio en general?', type:'textarea', placeholder:'Ej. Los viernes solo aceptamos pagos con tarjeta.' },
+];
+
+/* ================================================================
+  PREGUNTAS ESPECÍFICAS — Restaurante
+================================================================ */
+const RESTAURANTE_SECTIONS = [
+  { title: 'Flujo y Capacidad', desc: 'Horarios de cocina, anticipación y mesas', range: [0, 10] },
+  { title: 'Políticas de Reserva', desc: 'Tolerancia, cancelaciones y grupos grandes', range: [11, 18] },
+  { title: 'Experiencia Gastronómica', desc: 'Menú, políticas y servicio a domicilio', range: [19, 29] },
+];
+
+const RESTAURANTE_QUESTIONS = [
+  { id:'r1',  q:'Hora límite para ordenar en cocina', type:'text', placeholder:'Ej. 21:30' },
+  { id:'r2',  q:'Última hora para aceptar clientes sin reserva (walk-ins)', type:'text', placeholder:'Ej. 21:00' },
+  { id:'r3',  q:'Última hora para aceptar reservas', type:'text', placeholder:'Ej. 21:00' },
+  { id:'r4',  q:'¿Aceptan reservas fuera de horario bajo alguna condición?', type:'textarea', placeholder:'Ej. Sí, para grupos mayores a 10 personas con anticipo...' },
+  { id:'r5',  q:'Anticipación máxima para reservar', type:'text', placeholder:'Ej. 30 días' },
+  { id:'r6',  q:'Anticipación mínima para reservar (¿se permiten reservas el mismo día?)', type:'text', placeholder:'Ej. 2 horas antes, sí mismo día hasta las 19:00' },
+  { id:'r7',  q:'Capacidad total del restaurante (personas)', type:'text', placeholder:'Ej. 80 personas' },
+  { id:'r8',  q:'Promedio de personas por mesa', type:'text', placeholder:'Ej. 4 personas' },
+  { id:'r9',  q:'¿Se pueden unir mesas? Número máximo de personas en un grupo unido', type:'textarea', placeholder:'Ej. Sí, hasta 20 personas uniendo mesas' },
+  { id:'r10', q:'¿Cuentan con diferentes áreas (interior, terraza, barra...)? Descríbelas', type:'textarea', placeholder:'Ej. Interior con A/C, terraza techada, barra...' },
+  { id:'r11', q:'¿El cliente puede elegir el área o depende de disponibilidad?', type:'select', options:['El cliente puede elegir','Depende de disponibilidad','Puede solicitar preferencia'] },
+
+  { id:'r12', q:'Tolerancia en minutos para llegada tardía', type:'text', placeholder:'Ej. 15 minutos' },
+  { id:'r13', q:'¿Qué sucede si el cliente llega tarde más del tiempo de tolerancia?', type:'textarea', placeholder:'Ej. Se espera 15 min, luego se libera la mesa...' },
+  { id:'r14', q:'¿Qué sucede si no se presenta?', type:'textarea', placeholder:'Ej. Se cobra el anticipo, se registra como no-show...' },
+  { id:'r15', q:'Políticas de modificación de reservas (tiempos y condiciones)', type:'textarea', placeholder:'Ej. Hasta 4 horas antes, máximo 2 cambios...' },
+  { id:'r16', q:'Políticas de cancelación (tiempos y penalizaciones)', type:'textarea', placeholder:'Ej. Hasta 24 horas antes sin penalización...' },
+  { id:'r17', q:'Detalle del anticipo (si aplica): monto, forma de pago y cuándo se solicita', type:'textarea', placeholder:'Ej. $200 por persona, transferencia, al confirmar la reserva' },
+  { id:'r18', q:'¿Los grupos grandes requieren algún proceso especial?', type:'textarea', placeholder:'Ej. Grupos de 10+ requieren menú fijo y anticipo...' },
+  { id:'r19', q:'¿Cómo se maneja la sobreventa o las listas de espera cuando está lleno?', type:'textarea', placeholder:'Ej. Se anota nombre y teléfono, se avisa cuando hay mesa...' },
+
+  { id:'r20', q:'Tipo de comida', type:'text', placeholder:'Ej. Hawaiana-mexicana fusión (poké bowls y burritos)' },
+  { id:'r21', q:'Rango de precio promedio por comensal', type:'text', placeholder:'Ej. $150 - $250 MXN' },
+  { id:'r22', q:'Lista de los 5 platillos o bebidas más representativos', type:'textarea', placeholder:'1. ...\n2. ...\n3. ...\n4. ...\n5. ...' },
+  { id:'r23', q:'¿Tienen opciones vegetarianas, veganas o sin gluten? Especifica', type:'textarea', placeholder:'Ej. Vegetariano: poké de tofu. Sin gluten: bowls sin soya...' },
+  { id:'r24', q:'Link(s) del menú (o sube una imagen/PDF)', type:'text', placeholder:'https://...' },
+  { id:'r25', q:'¿Aceptan niños? ¿Alguna restricción?', type:'textarea', placeholder:'Ej. Sí, solo mayores de 5 años después de las 20:00...' },
+  { id:'r26', q:'¿Es pet friendly?', type:'select', options:['Sí, en todas las áreas','Solo en ciertas áreas','No'] },
+  { id:'r27', q:'Código de vestimenta (si aplica)', type:'text', placeholder:'Ej. Casual, no se permite ropa de playa...' },
+  { id:'r28', q:'¿Ofrecen servicio a domicilio o pick-up? ¿Qué debe responder la IA si lo piden?', type:'textarea', placeholder:'Ej. Ordenar por nuestra app, llamar al..., pedir por Uber Eats...' },
+  { id:'r31', q:'¿Algo más que debamos saber sobre la operación de tu restaurante?', type:'textarea', placeholder:'Comentarios adicionales, sugerencias o cualquier detalle importante...' },
+  { id:'r32', q:'Suba los documentos que considere necesarios para el entrenamiento de la IA', type:'text', placeholder:'Ej. https://... (o sube un PDF/imagen, ej. políticas del restaurante)' },
+];
+
+/* ================================================================
+  PREGUNTAS ESPECÍFICAS — Hotel u Hospedaje
+================================================================ */
+const HOTEL_SECTIONS = [
+  { title: 'Control de Inventario y Estancias', desc: 'Habitaciones, check-in/out y tarifas', range: [0, 6] },
+  { title: 'Políticas de Reserva y Pagos', desc: 'Anticipos, cancelaciones y sobrecupo', range: [7, 11] },
+  { title: 'Servicios y Normativas', desc: 'Amenidades, políticas internas y facturación', range: [12, 19] },
+];
+
+const HOTEL_QUESTIONS = [
+  { id:'h1',  q:'Tipos de habitaciones/propiedades disponibles y capacidad máxima de cada una', type:'textarea', placeholder:'Ej. Sencilla (2 personas), Doble (4), Suite (6)...' },
+  { id:'h2',  q:'Horario de Check-in', type:'text', placeholder:'Ej. 15:00' },
+  { id:'h3',  q:'Horario de Check-out', type:'text', placeholder:'Ej. 12:00' },
+  { id:'h4',  q:'¿Ofrecen early check-in o late check-out? ¿Con qué condiciones?', type:'textarea', placeholder:'Ej. Late check-out hasta las 14:00 con costo adicional...' },
+  { id:'h5',  q:'Anticipación máxima y mínima requerida para reservar', type:'text', placeholder:'Ej. Hasta 1 año antes, mínimo el mismo día' },
+  { id:'h6',  q:'¿Existe una estancia mínima de noches? ¿Cuál?', type:'text', placeholder:'Ej. Mínimo 2 noches en temporada alta' },
+  { id:'h7',  q:'¿Las tarifas cambian según temporada, días o festivos? Detalla', type:'textarea', placeholder:'Ej. Temporada alta (verano y diciembre) +30%...' },
+
+  { id:'h8',  q:'¿Se requiere anticipo, depósito en garantía o pago total para confirmar?', type:'textarea', placeholder:'Ej. 50% de anticipo por transferencia al reservar...' },
+  { id:'h9',  q:'Políticas de cancelación (tiempos y penalizaciones)', type:'textarea', placeholder:'Ej. Cancelación gratuita hasta 48 horas antes...' },
+  { id:'h10', q:'Políticas de modificación de fechas', type:'textarea', placeholder:'Ej. Sujeto a disponibilidad, sin costo si se avisa con 24h...' },
+  { id:'h11', q:'¿Qué sucede si el huésped no se presenta el día del check-in (no-show)?', type:'textarea', placeholder:'Ej. Se cobra la primera noche, se libera la habitación...' },
+  { id:'h12', q:'¿Cómo gestionan el sobrecupo o solicitudes cuando no hay disponibilidad?', type:'textarea', placeholder:'Ej. Se ofrece lista de espera o hotel asociado...' },
+
+  { id:'h13', q:'¿Se ofrecen servicios adicionales?', type:'textarea', placeholder:'Ej. Desayuno incluido, spa, traslados al aeropuerto...' },
+  { id:'h14', q:'Políticas internas: ¿aceptan niños o mascotas?', type:'textarea', placeholder:'Ej. Niños sin costo hasta 5 años, mascotas con cargo extra...' },
+  { id:'h15', q:'¿Emiten factura? ¿Qué se necesita para facturar?', type:'text', placeholder:'Ej. Sí, enviar RFC y datos fiscales antes del check-out' },
+  { id:'h16', q:'¿Cuentan con estacionamiento y/o amenidades (alberca, gimnasio, wifi, etc.)?', type:'textarea', placeholder:'Ej. Estacionamiento gratuito, alberca, wifi en todo el hotel...' },
+  { id:'h17', q:'¿Qué incluye exactamente la tarifa estándar de hospedaje?', type:'textarea', placeholder:'Ej. Habitación, desayuno continental y wifi...' },
+  { id:'h19', q:'¿Qué hacer si solicitan tarifas mensuales, grupales o convenios?', type:'textarea', placeholder:'Ej. Cotizar directo con gerencia al WhatsApp...' },
+  { id:'h22', q:'¿Algo más que la IA deba saber sobre la operación del hotel?', type:'textarea', placeholder:'Comentarios adicionales, sugerencias o cualquier detalle importante...' },
+  { id:'h18', q:'Suba los documentos que considere necesarios para el entrenamiento de la IA', type:'text', placeholder:'Ej. https://... (o sube un PDF/imagen, ej. reglamento interno del hotel)' },
+];
+
+/* ================================================================
+  PREGUNTAS ESPECÍFICAS — Servicios y Citas
+================================================================ */
+const SERVICIOS_SECTIONS = [
+  { title: 'Dinámica de la Agenda y Recursos', desc: 'Servicios, duración y precios', range: [0, 3] },
+  { title: 'Control de Asistencia y Pagos', desc: 'Tolerancia, cancelaciones y no-shows', range: [4, 8] },
+  { title: 'Logística, Infraestructura y Atención', desc: 'Sobrecupos, requisitos y documentación', range: [9, 15] },
+];
+
+const SERVICIOS_QUESTIONS = [
+  { id:'s1',  q:'¿Qué tipo de servicio ofreces? (ej. spa y masajes, consultorio dental, taller mecánico, salón de belleza)', type:'text', placeholder:'Ej. Spa y masajes terapéuticos' },
+  { id:'s3',  q:'Lista de servicios principales y precio de cada uno', type:'textarea', placeholder:'1. Corte de cabello — $150\n2. ...' },
+  { id:'s4',  q:'Anticipación máxima y mínima aceptada para agendar una cita', type:'text', placeholder:'Ej. Hasta 30 días antes, mínimo 1 hora antes' },
+  { id:'s5',  q:'¿Se pueden agendar múltiples servicios en una misma cita? ¿Cómo afecta el tiempo total?', type:'textarea', placeholder:'Ej. Sí, se suman las duraciones de cada servicio...' },
+
+  { id:'s6',  q:'¿Se requiere pago anticipado, abono o validación para asegurar la cita?', type:'textarea', placeholder:'Ej. Abono del 50% por transferencia al confirmar...' },
+  { id:'s7',  q:'Tiempo de tolerancia para llegar a la cita', type:'text', placeholder:'Ej. 10 minutos' },
+  { id:'s8',  q:'¿Qué sucede si llega tarde más del tiempo de tolerancia?', type:'textarea', placeholder:'Ej. Se reduce el tiempo de servicio o se reagenda...' },
+  { id:'s9',  q:'Políticas para cancelar o reagendar (tiempos límite y penalizaciones)', type:'textarea', placeholder:'Ej. Sin costo hasta 24 horas antes...' },
+  { id:'s10', q:'¿Qué acciones se toman ante una inasistencia total sin aviso (no-show)?', type:'textarea', placeholder:'Ej. Se retiene el abono, se registra como no-show...' },
+
+  { id:'s11', q:'¿Cómo manejan citas urgentes o sobrecupos si la agenda está llena?', type:'textarea', placeholder:'Ej. Lista de espera, se ofrece otro horario o sucursal...' },
+  { id:'s12', q:'Indicaciones o requisitos previos que debe cumplir el cliente antes de la cita', type:'textarea', placeholder:'Ej. Llegar sin maquillaje, traer estudios previos...' },
+  { id:'s13', q:'¿Cuentan con estacionamiento, sala de espera u otras facilidades?', type:'textarea', placeholder:'Ej. Estacionamiento propio, sala de espera con wifi...' },
+  { id:'s14', q:'Políticas de acompañantes (niños, mascotas, extras)', type:'textarea', placeholder:'Ej. Se permite un acompañante, no se permiten niños sin cita...' },
+  { id:'s16', q:'¿Qué responder si solicitan servicio a domicilio o cotización para eventos especiales?', type:'textarea', placeholder:'Ej. Sí, cotizar según número de personas y ubicación...' },
+  { id:'s19', q:'¿Alguna otra particularidad sobre tu agenda o servicios que la IA deba dominar?', type:'textarea', placeholder:'Comentarios adicionales, sugerencias o cualquier detalle importante...' },
+  { id:'s15', q:'Suba los documentos que considere necesarios para el entrenamiento de la IA', type:'text', placeholder:'Ej. https://... (o sube un PDF/imagen, ej. catálogo de servicios)' },
+];
+
+const SPECIFIC_SECTIONS = { restaurante: RESTAURANTE_SECTIONS, hotel: HOTEL_SECTIONS, servicios: SERVICIOS_SECTIONS };
+const SPECIFIC_QUESTIONS = { restaurante: RESTAURANTE_QUESTIONS, hotel: HOTEL_QUESTIONS, servicios: SERVICIOS_QUESTIONS };
+
+/* ===== Links de varios valores (redes sociales, menú, galería, portafolio) ===== */
+const LINK_LIST_QUESTION_IDS = new Set(['c8', 'r24', 'h18', 's15', 'r32']);
+const LINK_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+
+/* ===== Subida de archivos (imagen/PDF) — se envían como adjunto real del
+   correo vía emailjs.sendForm(), por eso viven en un <form> persistente
+   fuera del contenedor que se reescribe en cada pregunta (ver
+   rescueFileWidgets) ===== */
+const FILE_UPLOAD_QUESTION_IDS = new Set(['r24', 'r32', 'h18', 's15']);
+const MAX_FILES_PER_QUESTION = 3;
+
+let businessType = null;
+let SECTIONS = [];
+let QUESTIONS = [];
+
+function buildFormForType(type) {
+  businessType = type;
+  const offset = COMMON_QUESTIONS.length;
+  const shiftedSpecificSections = SPECIFIC_SECTIONS[type].map(s => ({
+    ...s, range: [s.range[0] + offset, s.range[1] + offset],
+  }));
+  SECTIONS = COMMON_SECTIONS.concat(shiftedSpecificSections);
+  QUESTIONS = COMMON_QUESTIONS.concat(SPECIFIC_QUESTIONS[type]);
+}
+
+/* ===== State ===== */
+let current = 0;
+const answers = {};
+const STORAGE_KEY = 'reservity_onboarding_form';
+
+function getInitialQuestionIndex() {
+  const params = new URLSearchParams(window.location.search);
+  const questionId = params.get('question');
+  const stepParam = params.get('step');
+
+  if (questionId) {
+    const questionIndex = QUESTIONS.findIndex(question => question.id === questionId);
+    if (questionIndex >= 0) return questionIndex;
+  }
+
+  if (stepParam) {
+    const numericStep = Number.parseInt(stepParam, 10);
+    if (Number.isInteger(numericStep) && numericStep >= 1 && numericStep <= QUESTIONS.length) {
+      return numericStep - 1;
+    }
+  }
+
+  return 0;
+}
+
+// Restaura respuestas guardadas (si venía a mitad del formulario), pero esto
+// NUNCA salta el menú de tipo de negocio por sí solo: solo precarga las
+// respuestas para cuando el usuario vuelva a elegir su tipo de negocio.
+// Excepción: si el formulario YA se envió (completed:true), no tiene sentido
+// regresar al selector si la página se recarga; se queda en la pantalla de
+// éxito (ver "restoredCompletion" más abajo).
+let restoredCompletion = null;
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    Object.assign(answers, parsed.answers || {});
+    if (parsed.completed && parsed.businessType) {
+      restoredCompletion = { businessType: parsed.businessType, nombreNegocio: parsed.answers && parsed.answers.c1 };
+    }
+  }
+} catch(e) {}
+
+// Solo un link explícito con ?type=restaurante (por ejemplo, enviado por el
+// equipo de Reservity) puede saltar directo al formulario sin pasar por el menú.
+const urlBusinessType = new URLSearchParams(window.location.search).get('type');
+const explicitBusinessType = (urlBusinessType && BUSINESS_TYPES.some(t => t.id === urlBusinessType))
+  ? urlBusinessType
+  : null;
+
+function saveAnswers() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ businessType, answers }));
+  } catch(e) {}
+}
+
+/* ===== Rendering ===== */
+const container = document.getElementById('questionContainer');
+const progressFill = document.getElementById('progressFill');
+const progressCount = document.getElementById('progressCount');
+const sectionLabel = document.getElementById('sectionLabel');
+const btnBack = document.getElementById('btnBack');
+const btnNext = document.getElementById('btnNext');
+
+function normalizeLinkValues(value) {
+  if (Array.isArray(value)) return value.length ? value : [''];
+  if (!value) return [''];
+  const parts = String(value)
+    .split('\n')
+    .map(part => part.trim())
+    .filter(Boolean);
+  return parts.length ? parts : [''];
+}
+
+function addLinkInput(questionId) {
+  const wrap = document.querySelector(`.link-input-wrap[data-link-wrap="${questionId}"]`);
+  if (!wrap) return;
+
+  const row = document.createElement('div');
+  row.className = 'link-row';
+
+  const icon = document.createElement('span');
+  icon.className = 'link-icon';
+  icon.innerHTML = LINK_ICON_SVG;
+
+  const input = document.createElement('input');
+  input.className = 'form-input link-input';
+  input.type = 'text';
+  input.autocomplete = 'off';
+  input.setAttribute('data-link-input', questionId);
+  input.placeholder = wrap.dataset.placeholder || '';
+
+  row.appendChild(icon);
+  row.appendChild(input);
+
+  const addBtn = wrap.querySelector('.link-add');
+  wrap.insertBefore(row, addBtn);
+
+  input.focus();
+}
+
+/* ===== Subida de archivos (imagen/PDF) =====
+   Los widgets se crean UNA sola vez y viven dentro de #emailForm. Mientras
+   su pregunta está en pantalla se "prestan" al slot visible; al salir de esa
+   pregunta vuelven a #persistentFileInputs (ver rescueFileWidgets) para que
+   nunca queden huérfanos cuando renderQuestion() reescribe el contenedor. */
+function buildFileWidgets() {
+  const home = document.getElementById('persistentFileInputs');
+  if (!home) return;
+  FILE_UPLOAD_QUESTION_IDS.forEach(qid => {
+    const widget = document.createElement('div');
+    widget.className = 'file-upload-wrap';
+    widget.id = `fileWidget_${qid}`;
+
+    const list = document.createElement('div');
+    list.className = 'file-chip-list';
+    list.id = `fileChipList_${qid}`;
+    widget.appendChild(list);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'file-upload-btn';
+    btn.id = `fileUploadBtn_${qid}`;
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span id="fileUploadLabel_${qid}">Subir imagen o PDF</span>`;
+    btn.addEventListener('click', () => triggerFileUpload(qid));
+    widget.appendChild(btn);
+
+    for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*,application/pdf';
+      input.name = `archivo_${qid}_${i}`;
+      input.id = `fileSlot_${qid}_${i}`;
+      input.style.display = 'none';
+      input.addEventListener('change', () => { renderFileChips(qid); saveFileMetadata(qid); });
+      widget.appendChild(input);
+    }
+
+    home.appendChild(widget);
+  });
+}
+
+function rescueFileWidgets() {
+  const home = document.getElementById('persistentFileInputs');
+  if (!home) return;
+  FILE_UPLOAD_QUESTION_IDS.forEach(qid => {
+    const widget = document.getElementById(`fileWidget_${qid}`);
+    if (widget && widget.parentElement !== home) home.appendChild(widget);
+  });
+}
+
+function triggerFileUpload(qid) {
+  for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+    const input = document.getElementById(`fileSlot_${qid}_${i}`);
+    if (input && !input.files.length) {
+      input.click();
+      return;
+    }
+  }
+}
+
+function countFilledSlots(qid) {
+  let count = 0;
+  for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+    const input = document.getElementById(`fileSlot_${qid}_${i}`);
+    if (input && input.files.length) count++;
+  }
+  return count;
+}
+
+function removeFileSlot(qid, i) {
+  const input = document.getElementById(`fileSlot_${qid}_${i}`);
+  if (input) input.value = '';
+  renderFileChips(qid);
+  saveFileMetadata(qid);
+}
+
+function saveFileMetadata(qid) {
+  const names = [];
+  for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+    const input = document.getElementById(`fileSlot_${qid}_${i}`);
+    if (input && input.files.length) names.push(input.files[0].name);
+  }
+  answers[qid + '_files'] = names;
+  saveAnswers();
+}
+
+function renderFileChips(qid) {
+  const list = document.getElementById(`fileChipList_${qid}`);
+  if (!list) return;
+  let html = '';
+  for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+    const input = document.getElementById(`fileSlot_${qid}_${i}`);
+    if (input && input.files.length) {
+      html += `<span class="file-chip">${escapeHtml(input.files[0].name)}
+        <button type="button" class="file-chip-remove" onclick="removeFileSlot('${qid}', ${i})" aria-label="Quitar archivo">×</button>
+      </span>`;
+    }
+  }
+  list.innerHTML = html;
+
+  const filled = countFilledSlots(qid);
+  const btn = document.getElementById(`fileUploadBtn_${qid}`);
+  const label = document.getElementById(`fileUploadLabel_${qid}`);
+  if (btn) btn.disabled = filled >= MAX_FILES_PER_QUESTION;
+  if (label) label.textContent = filled >= MAX_FILES_PER_QUESTION ? 'Máximo 3 archivos' : 'Subir imagen o PDF';
+}
+
+function attachFileWidget(qid) {
+  const slot = document.getElementById(`fileUploadSlot_${qid}`);
+  const widget = document.getElementById(`fileWidget_${qid}`);
+  if (slot && widget) {
+    slot.appendChild(widget);
+    renderFileChips(qid);
+  }
+}
+
+function getSection(idx) {
+  return SECTIONS.find(s => idx >= s.range[0] && idx <= s.range[1]);
+}
+
+function isFirstOfSection(idx) {
+  return SECTIONS.some(s => s.range[0] === idx);
+}
+
+function renderQuestion() {
+  rescueFileWidgets();
+
+  if (current >= QUESTIONS.length) {
+    showSuccess();
+    return;
+  }
+
+  const q = QUESTIONS[current];
+  const section = getSection(current);
+  const showSection = isFirstOfSection(current);
+  const val = answers[q.id] || '';
+
+  let html = '';
+
+  if (showSection && section) {
+    html += `<div class="section-header">
+      <h2>${section.title}</h2>
+      <p>${section.desc}</p>
+    </div>`;
+  }
+
+  html += `<div class="question-area"><div class="question-slide">`;
+  html += `<div class="question-number">Pregunta ${current + 1} de ${QUESTIONS.length}</div>`;
+  html += `<div class="question-text">${q.q}${q.optional ? ' <span class="optional-tag">(Opcional)</span>' : ''}</div>`;
+
+  if (q.type === 'text') {
+    if (LINK_LIST_QUESTION_IDS.has(q.id)) {
+      const linkValues = normalizeLinkValues(val);
+      html += `<div class="input-wrap link-input-wrap" data-link-wrap="${q.id}" data-placeholder="${escapeAttr(q.placeholder || '')}">`;
+      linkValues.forEach(link => {
+        html += `<div class="link-row">
+          <span class="link-icon">${LINK_ICON_SVG}</span>
+          <input class="form-input link-input" type="text" data-link-input="${q.id}"
+            placeholder="${escapeAttr(q.placeholder || '')}"
+            value="${escapeAttr(link)}"
+            autocomplete="off" />
+        </div>`;
+      });
+      html += `<button class="link-add" type="button" aria-label="Agregar link" onclick="addLinkInput('${q.id}')">+</button>`;
+      html += `</div>`;
+      if (FILE_UPLOAD_QUESTION_IDS.has(q.id)) {
+        html += `<div class="file-upload-slot" id="fileUploadSlot_${q.id}"></div>`;
+      }
+    } else {
+      html += `<div class="input-wrap">
+        <input class="form-input" type="text" id="qInput_${q.id}"
+          placeholder="${escapeAttr(q.placeholder || '')}"
+          value="${escapeAttr(val)}"
+          autocomplete="off" />
+      </div>`;
+    }
+  } else if (q.type === 'textarea') {
+    html += `<div class="input-wrap">
+      <textarea class="form-textarea" id="qInput_${q.id}"
+        placeholder="${escapeAttr(q.placeholder || '')}"
+        rows="4">${escapeHtml(val)}</textarea>
+    </div>`;
+  } else if (q.type === 'select') {
+    const selectedVal = (q.reveal && val && typeof val === 'object') ? val.value : val;
+    html += `<div class="options-grid" id="optionsGrid">`;
+    q.options.forEach(opt => {
+      const sel = selectedVal === opt ? ' selected' : '';
+      html += `<div class="option-btn${sel}" data-value="${escapeAttr(opt)}" onclick="selectOption(this)">
+        <span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        ${escapeHtml(opt)}
+      </div>`;
+    });
+    html += `</div>`;
+    if (q.reveal) {
+      const showReveal = selectedVal === q.reveal.triggerValue;
+      const detailVal = (val && typeof val === 'object') ? (val.detail || '') : '';
+      html += `<div class="input-wrap" id="revealWrap_${q.id}" style="${showReveal ? '' : 'display:none;'}margin-top:0.8rem;">
+        <textarea class="form-textarea" id="revealInput_${q.id}"
+          placeholder="${escapeAttr(q.reveal.placeholder || '')}" rows="4">${escapeHtml(detailVal)}</textarea>
+      </div>`;
+    }
+  } else if (q.type === 'checkbox') {
+    const data = (val && typeof val === 'object') ? val : { values: [], otherText: '' };
+    const selectedValues = data.values || [];
+    const otherChecked = selectedValues.includes('Otros');
+    html += `<div class="options-grid" id="checkboxGrid_${q.id}">`;
+    q.options.forEach(opt => {
+      const sel = selectedValues.includes(opt) ? ' selected' : '';
+      html += `<div class="option-btn checkbox-option${sel}" data-value="${escapeAttr(opt)}" onclick="toggleCheckboxOption(this, '${q.id}')">
+        <span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        ${escapeHtml(opt)}
+      </div>`;
+    });
+    if (q.allowOther) {
+      const otherSel = otherChecked ? ' selected' : '';
+      html += `<div class="option-btn checkbox-option${otherSel}" data-value="Otros" onclick="toggleCheckboxOption(this, '${q.id}')">
+        <span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Otros
+      </div>`;
+      html += `<div class="input-wrap checkbox-other-input" id="otherInputWrap_${q.id}" style="${otherChecked ? '' : 'display:none;'}">
+        <input class="form-input" type="text" id="qInputOther_${q.id}"
+          placeholder="Especifica cuál..."
+          value="${escapeAttr(data.otherText || '')}"
+          oninput="collectCheckboxAnswer('${q.id}')"
+          autocomplete="off" />
+      </div>`;
+    }
+    html += `</div>`;
+  } else if (q.type === 'schedule') {
+    const scheduleData = val || {};
+    html += `<div class="schedule-grid">`;
+    q.days.forEach(day => {
+      const dayKey = day.toLowerCase();
+      const dayVal = scheduleData[dayKey] || '';
+      html += `<div class="schedule-row">
+        <div class="day-label">${day}</div>
+        <input class="form-input" type="text" data-day="${dayKey}"
+          placeholder="Ej. 12:00 - 22:00 o Cerrado"
+          value="${escapeAttr(dayVal)}" />
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `</div></div>`;
+  container.innerHTML = html;
+
+  if (FILE_UPLOAD_QUESTION_IDS.has(q.id)) {
+    attachFileWidget(q.id);
+  }
+
+  // Update progress
+  const pct = ((current + 1) / QUESTIONS.length) * 100;
+  progressFill.style.width = pct + '%';
+  progressCount.textContent = `${current + 1} / ${QUESTIONS.length}`;
+  sectionLabel.textContent = section ? section.title : '';
+
+  // Button states
+  btnBack.style.display = current === 0 ? 'none' : '';
+  btnNext.innerHTML = current === QUESTIONS.length - 1
+    ? 'Enviar respuestas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+    : 'Siguiente <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+
+  if (current === QUESTIONS.length - 1) {
+    btnNext.classList.remove('btn-primary');
+    btnNext.classList.add('btn-submit');
+  } else {
+    btnNext.classList.remove('btn-submit');
+    btnNext.classList.add('btn-primary');
+  }
+
+  // Focus input
+  const inp = document.getElementById(`qInput_${q.id}`);
+  if (inp) {
+    setTimeout(() => inp.focus(), 100);
+  } else if (LINK_LIST_QUESTION_IDS.has(q.id)) {
+    const linkInp = container.querySelector(`[data-link-input="${q.id}"]`);
+    if (linkInp) setTimeout(() => linkInp.focus(), 100);
+  }
+}
+
+function selectOption(el) {
+  const q = QUESTIONS[current];
+  const grid = document.getElementById('optionsGrid');
+  grid.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  const value = el.dataset.value;
+
+  if (q.reveal) {
+    const existing = (answers[q.id] && typeof answers[q.id] === 'object') ? answers[q.id] : {};
+    answers[q.id] = { value, detail: existing.detail || '' };
+    saveAnswers();
+    const wrap = document.getElementById(`revealWrap_${q.id}`);
+    if (wrap) {
+      const show = value === q.reveal.triggerValue;
+      wrap.style.display = show ? '' : 'none';
+      if (show) {
+        const revealInp = document.getElementById(`revealInput_${q.id}`);
+        if (revealInp) setTimeout(() => revealInp.focus(), 80);
+      }
+    }
+    return;
+  }
+
+  answers[q.id] = value;
+  saveAnswers();
+  setTimeout(() => goNext(), 350);
+}
+
+function toggleCheckboxOption(el, questionId) {
+  el.classList.toggle('selected');
+  if (el.dataset.value === 'Otros') {
+    const wrap = document.getElementById(`otherInputWrap_${questionId}`);
+    if (wrap) {
+      const show = el.classList.contains('selected');
+      wrap.style.display = show ? '' : 'none';
+      if (show) {
+        const otherInp = document.getElementById(`qInputOther_${questionId}`);
+        if (otherInp) setTimeout(() => otherInp.focus(), 50);
+      }
+    }
+  }
+  collectCheckboxAnswer(questionId);
+}
+
+function collectCheckboxAnswer(questionId) {
+  const grid = document.getElementById(`checkboxGrid_${questionId}`);
+  if (!grid) return;
+  const values = [...grid.querySelectorAll('.option-btn.selected')].map(b => b.dataset.value);
+  const otherInput = document.getElementById(`qInputOther_${questionId}`);
+  answers[questionId] = { values, otherText: otherInput ? otherInput.value.trim() : '' };
+  saveAnswers();
+}
+
+function checkboxAnswerToText(resp) {
+  if (!resp || typeof resp !== 'object') return '';
+  const values = (resp.values || []).map(v => (v === 'Otros' && resp.otherText) ? `Otros: ${resp.otherText}` : v);
+  return values.join(', ');
+}
+
+function selectRevealToText(resp) {
+  if (!resp) return '';
+  if (typeof resp !== 'object') return resp;
+  if (!resp.value) return '';
+  return resp.detail ? `${resp.value}\n${resp.detail}` : resp.value;
+}
+
+function fileUploadAnswerText(questionId) {
+  const linksText = answers[questionId] || '';
+  const fileNames = answers[questionId + '_files'] || [];
+  const parts = [];
+  if (linksText) parts.push(linksText);
+  if (fileNames.length) parts.push(`Archivos adjuntos: ${fileNames.join(', ')}`);
+  return parts.join('\n');
+}
+
+/* ================================================================
+  ENVÍO AL BACKEND — construye { id, section, question, answer }[] con
+  TODAS las preguntas (en el mismo orden que ve el cliente, así la
+  primera siempre es "Nombre de tu negocio o marca") y junta los
+  archivos PDF/imagen que el usuario haya adjuntado, para mandarlo todo
+  como multipart/form-data a POST {FORM_API_URL}.
+================================================================ */
+function buildRespuestasPayload() {
+  const list = [];
+  SECTIONS.forEach(sec => {
+    for (let i = sec.range[0]; i <= sec.range[1]; i++) {
+      if (i >= QUESTIONS.length) break;
+      const q = QUESTIONS[i];
+      const resp = answers[q.id];
+      let answerText;
+
+      if (FILE_UPLOAD_QUESTION_IDS.has(q.id)) {
+        answerText = fileUploadAnswerText(q.id);
+      } else if (q.type === 'checkbox') {
+        answerText = checkboxAnswerToText(resp);
+      } else if (q.type === 'select' && q.reveal) {
+        answerText = selectRevealToText(resp);
+      } else if (q.type === 'schedule' && resp && typeof resp === 'object') {
+        answerText = Object.entries(resp)
+          .map(([day, hours]) => `${day.charAt(0).toUpperCase() + day.slice(1)}: ${hours || 'N/A'}`)
+          .join(', ');
+      } else {
+        answerText = (resp === undefined || resp === null) ? '' : String(resp);
+      }
+
+      list.push({
+        id: q.id,
+        section: sec.title,
+        question: q.q,
+        answer: (answerText && answerText.trim()) ? answerText : '(sin respuesta)',
+      });
+    }
+  });
+  return list;
+}
+
+function collectAttachedFiles() {
+  const files = [];
+  FILE_UPLOAD_QUESTION_IDS.forEach(qid => {
+    for (let i = 1; i <= MAX_FILES_PER_QUESTION; i++) {
+      const input = document.getElementById(`fileSlot_${qid}_${i}`);
+      if (input && input.files.length) {
+        files.push({ fieldName: `archivo_${qid}_${i}`, file: input.files[0] });
+      }
+    }
+  });
+  return files;
+}
+
+async function submitToBackend(nombreNegocio, fecha) {
+  const respuestas = buildRespuestasPayload();
+  const attachedFiles = collectAttachedFiles();
+
+  const formData = new FormData();
+  formData.append('respuestas', JSON.stringify(respuestas));
+  formData.append('empresa', nombreNegocio || '');
+  formData.append('tipo_negocio', businessType || '');
+  formData.append('fecha_envio', fecha || new Date().toISOString());
+  attachedFiles.forEach(({ fieldName, file }) => formData.append(fieldName, file, file.name));
+
+  const response = await fetch(FORM_API_URL, {
+    method: 'POST',
+    headers: { 'ngrok-skip-browser-warning': 'true' },
+    body: formData,
+  });
+
+  let data = {};
+  try { data = await response.json(); } catch (e) { /* respuesta no era JSON */ }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.error || `El backend respondió con estado ${response.status}`);
+  }
+  return data;
+}
+
+function collectCurrent() {
+  const q = QUESTIONS[current];
+  if (q.type === 'text' || q.type === 'textarea') {
+    if (LINK_LIST_QUESTION_IDS.has(q.id)) {
+      const inputs = document.querySelectorAll(`[data-link-input="${q.id}"]`);
+      const links = [...inputs]
+        .map(input => input.value.trim())
+        .filter(Boolean);
+      answers[q.id] = links.join('\n');
+      saveAnswers();
+      return;
+    }
+
+    const inp = document.getElementById(`qInput_${q.id}`);
+    if (inp) {
+      answers[q.id] = inp.value.trim();
+      saveAnswers();
+    }
+  } else if (q.type === 'schedule') {
+    const scheduleData = {};
+    const inputs = document.querySelectorAll('.schedule-row input');
+    inputs.forEach(inp => {
+      const day = inp.dataset.day;
+      const val = inp.value.trim();
+      if (val) scheduleData[day] = val;
+    });
+    answers[q.id] = scheduleData;
+    saveAnswers();
+  } else if (q.type === 'checkbox') {
+    collectCheckboxAnswer(q.id);
+  } else if (q.type === 'select' && q.reveal) {
+    const revealInp = document.getElementById(`revealInput_${q.id}`);
+    if (revealInp) {
+      const existing = (answers[q.id] && typeof answers[q.id] === 'object') ? answers[q.id] : { value: '' };
+      answers[q.id] = { value: existing.value || '', detail: revealInp.value.trim() };
+      saveAnswers();
+    }
+  }
+}
+
+function goNext() {
+  collectCurrent();
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    submitForm();
+  }
+}
+
+function goBack() {
+  collectCurrent();
+  if (current > 0) {
+    current--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+/* ===== Keyboard nav ===== */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    const q = QUESTIONS[current];
+    if (q && q.type !== 'textarea') {
+      e.preventDefault();
+      goNext();
+    }
+  }
+});
+
+/* ===== PDF Generation ===== */
+function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const margin = 15;
+  const maxW = pageW - margin * 2;
+  let y = 20;
+
+  function checkPage(needed) {
+    if (y + needed > 275) { doc.addPage(); y = 20; }
+  }
+
+  // Title
+  doc.setFontSize(18);
+  doc.setTextColor(99, 102, 241);
+  doc.text('Reservity — Formulario de Configuración', margin, y);
+  y += 10;
+  doc.setFontSize(13);
+  doc.setTextColor(40, 40, 40);
+  doc.text(answers.c1 || 'tu negocio', margin, y);
+  y += 6;
+  const tipoNegocio = BUSINESS_TYPES.find(t => t.id === businessType);
+  doc.setFontSize(10);
+  doc.setTextColor(100, 100, 100);
+  doc.text(`Tipo de negocio: ${tipoNegocio ? tipoNegocio.label : businessType}`, margin, y);
+  y += 6;
+  doc.setDrawColor(99, 102, 241);
+  doc.setLineWidth(0.5);
+  doc.line(margin, y, pageW - margin, y);
+  y += 10;
+
+  SECTIONS.forEach(sec => {
+    checkPage(14);
+    doc.setFontSize(12);
+    doc.setTextColor(99, 102, 241);
+    doc.text(sec.title, margin, y);
+    y += 2;
+    doc.setDrawColor(200, 200, 200);
+    doc.setLineWidth(0.2);
+    doc.line(margin, y, pageW - margin, y);
+    y += 6;
+
+    for (let i = sec.range[0]; i <= sec.range[1]; i++) {
+      if (i >= QUESTIONS.length) break;
+      const q = QUESTIONS[i];
+      let ans = answers[q.id] || '(sin respuesta)';
+      if (q.type === 'schedule' && typeof ans === 'object') {
+        ans = Object.entries(ans).map(([day, hours]) => `${day.charAt(0).toUpperCase() + day.slice(1)}: ${hours || 'N/A'}`).join(', ');
+      } else if (q.type === 'checkbox' && typeof ans === 'object') {
+        ans = checkboxAnswerToText(ans) || '(sin respuesta)';
+      } else if (q.type === 'select' && q.reveal && typeof ans === 'object') {
+        ans = selectRevealToText(ans) || '(sin respuesta)';
+      } else if (FILE_UPLOAD_QUESTION_IDS.has(q.id)) {
+        ans = fileUploadAnswerText(q.id) || '(sin respuesta)';
+      }
+
+      doc.setFontSize(9);
+      doc.setTextColor(100, 100, 100);
+      const qLines = doc.splitTextToSize(`${i + 1}. ${q.q}`, maxW);
+      checkPage(qLines.length * 4 + 8);
+      doc.text(qLines, margin, y);
+      y += qLines.length * 4;
+
+      doc.setFontSize(10);
+      doc.setTextColor(30, 30, 30);
+      const aLines = doc.splitTextToSize(String(ans), maxW - 4);
+      checkPage(aLines.length * 4.5 + 4);
+      doc.text(aLines, margin + 2, y);
+      y += aLines.length * 4.5 + 4;
+    }
+    y += 4;
+  });
+
+  doc.setFontSize(8);
+  doc.setTextColor(150, 150, 150);
+  doc.text(`Generado el ${new Date().toLocaleString('es-MX')} — Reservity`, margin, 290);
+
+  return doc;
+}
+
+/* ================================================================
+  BUILD RESUMEN — genera {{resumen_respuestas}} para el correo al dueño
+  Formato:
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    NOMBRE DE SECCIÓN
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    📌 Texto de la pregunta
+    → Respuesta del cliente
+================================================================ */
+function buildResumen() {
+  const tipo = BUSINESS_TYPES.find(t => t.id === businessType);
+  let out = `Tipo de negocio: ${tipo ? tipo.label : businessType}\n\n`;
+  SECTIONS.forEach(sec => {
+    out += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+    out += `${sec.title.toUpperCase()}\n`;
+    out += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+    for (let i = sec.range[0]; i <= sec.range[1]; i++) {
+      if (i >= QUESTIONS.length) break;
+      const q = QUESTIONS[i];
+      if (q.type === 'file') continue; // los archivos no van en el resumen de texto
+
+      const resp = answers[q.id];
+
+      if (FILE_UPLOAD_QUESTION_IDS.has(q.id)) {
+        const text = fileUploadAnswerText(q.id);
+        out += text ? `📌 ${q.q}\n→ ${text}\n\n` : `📌 ${q.q}\n→ (sin respuesta)\n\n`;
+        continue;
+      }
+
+      if (q.type === 'checkbox') {
+        const text = checkboxAnswerToText(resp);
+        out += text ? `📌 ${q.q}\n→ ${text}\n\n` : `📌 ${q.q}\n→ (sin respuesta)\n\n`;
+        continue;
+      }
+
+      if (q.type === 'select' && q.reveal) {
+        const text = selectRevealToText(resp);
+        out += text ? `📌 ${q.q}\n→ ${text}\n\n` : `📌 ${q.q}\n→ (sin respuesta)\n\n`;
+        continue;
+      }
+
+      const sinResp = !resp || (typeof resp === 'object' && !Object.keys(resp).length);
+
+      if (sinResp) {
+        out += `📌 ${q.q}\n→ (sin respuesta)\n\n`;
+        continue;
+      }
+
+      if (q.type === 'schedule' && typeof resp === 'object') {
+        const lineas = Object.entries(resp)
+          .map(([d, h]) => `   ${d.charAt(0).toUpperCase() + d.slice(1)}: ${h}`)
+          .join('\n');
+        out += `📌 ${q.q}\n${lineas}\n\n`;
+        continue;
+      }
+
+      out += `📌 ${q.q}\n→ ${resp}\n\n`;
+    }
+  });
+  return out.trim().substring(0, 40000); // límite seguro para EmailJS
+}
+
+/* ================================================================
+  SUBMIT — Genera PDF + envía correos al dueño y al cliente
+================================================================ */
+async function submitForm() {
+  collectCurrent();
+  rescueFileWidgets(); // por si la última pregunta visible tenía un widget de archivos
+
+  btnNext.disabled = true;
+  btnNext.innerHTML = '<span style="display:inline-flex;gap:4px;align-items:center"><svg style="animation:spin .8s linear infinite" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Enviando...</span>';
+
+  const nombreNegocio = answers.c1 || EMAIL_CONFIG.projectName;
+  const contacto      = answers.c5 || answers.c6 || '(no proporcionado)';
+  const fecha       = new Date().toLocaleDateString('es-MX', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+  const resumen     = buildResumen();
+
+  let pdfOk    = false;
+  let ownerOk  = false;
+  let clientOk = true; // true por defecto ya que es opcional
+
+  // ── 1. Generar PDF ──────────────────────────────────────────
+  let pdfBase64 = '';
+  try {
+    const doc = generatePDF();
+    pdfBase64 = doc.output('datauristring').split(',')[1];
+    pdfOk = true;
+  } catch(err) {
+    console.warn('PDF generation error:', err);
+  }
+
+  // ── 2. Correo al DUEÑO ──────────────────────────────────────
+  // Se usa sendForm() (no send()) porque #emailForm puede traer archivos
+  // reales en sus <input type="file"> (subidos en preguntas como el menú o
+  // los documentos de entrenamiento) — sendForm los adjunta al correo.
+  // Variables usadas en el template del dueño:
+  //   {{to_email}}            → ownerEmail
+  //   {{empresa}}             → nombre del negocio
+  //   {{email_cliente}}       → teléfono/WhatsApp
+  //   {{fecha}}               → fecha de envío
+  //   {{archivos_adjuntos}}   → todas las preguntas y respuestas
+  document.getElementById('hiddenToEmail').value = EMAIL_CONFIG.ownerEmail;
+  document.getElementById('hiddenEmpresa').value = nombreNegocio;
+  document.getElementById('hiddenContacto').value = contacto;
+  document.getElementById('hiddenFecha').value = fecha;
+  document.getElementById('hiddenResumen').value = resumen;
+
+  try {
+    await emailjs.sendForm(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.ownerTemplateId, document.getElementById('emailForm'));
+    ownerOk = true;
+  } catch(err) {
+    console.warn('Email dueño error:', err);
+  }
+
+  // ── 3. Correo al CLIENTE (solo si hay email configurado) ────
+  // Variables usadas en el template del cliente:
+  //   {{to_email}}    → email del cliente
+  //   {{to_name}}     → nombre del negocio
+  //   {{restaurante}} → nombre del negocio
+  //   {{fecha}}       → fecha de envío
+  if (EMAIL_CONFIG.clientTemplateId && EMAIL_CONFIG.clientEmailQuestionId && answers[EMAIL_CONFIG.clientEmailQuestionId]) {
+    try {
+      await emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.clientTemplateId, {
+        to_email:    answers[EMAIL_CONFIG.clientEmailQuestionId],
+        to_name:     nombreNegocio,
+        restaurante: nombreNegocio,
+        fecha:       fecha,
+      });
+    } catch(err) {
+      console.warn('Email cliente error:', err);
+      clientOk = false;
+    }
+  }
+
+  // ── 4. Respaldo en el backend propio (PDF + archivos en disco) ─────
+  // POST multipart/form-data a {FORM_API_URL} (ver backend/routes/formSubmit.js).
+  // El backend genera SU PROPIO PDF a partir de "respuestas" y guarda ahí
+  // mismo los PDFs/imágenes adjuntos, en output/<empresa>/.
+  let backendOk = false;
+  let backendInfo = null;
+  let backendError = '';
+  try {
+    backendInfo = await submitToBackend(nombreNegocio, fecha);
+    backendOk = true;
+  } catch(err) {
+    console.warn('Backend Reservity error:', err);
+    backendError = err.message || 'No se pudo conectar con el servidor.';
+  }
+
+  // ── 5. Marcar como completado y mostrar pantalla de éxito ───────────
+  // Se guarda (en vez de borrarse) para que, si la página se recarga después
+  // de enviar, el usuario siga viendo la pantalla de éxito en lugar de
+  // volver automáticamente al selector de tipo de negocio.
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ businessType, answers, completed: true }));
+  } catch(e) {}
+  showSuccess(ownerOk, pdfOk, pdfBase64, nombreNegocio, backendOk, backendInfo, backendError);
+}
+
+function showSuccess(ownerOk, pdfOk, pdfBase64, nombreNegocio, backendOk, backendInfo, backendError) {
+  document.querySelector('.nav-buttons').style.display = 'none';
+  document.querySelector('.progress-area').style.display = 'none';
+
+  const warnIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.5"/></svg>';
+  const okIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="8.5 12.5 11 15 16 9"/></svg>';
+
+  // El envío cuenta como completado si llegó por al menos un canal: correo
+  // al dueño (EmailJS) o respaldo en el backend propio (PDF + archivos en
+  // disco). Antes esto dependía solo de EmailJS, así que un fallo de correo
+  // mostraba la advertencia aunque el backend hubiera guardado todo bien.
+  const completedOk = ownerOk || backendOk;
+
+  let statusMsg = '';
+  if (!completedOk) {
+    statusMsg = `<div style="margin-top:1.2rem;padding:0.85rem 1rem;background:var(--accent-light);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);display:flex;gap:0.6rem;align-items:flex-start;">
+      <span style="color:var(--accent);flex-shrink:0;margin-top:0.1rem;">${warnIcon}</span>
+      <p style="font-size:0.85rem;color:var(--accent);margin:0">No se pudo enviar automáticamente. Descarga el PDF y envíalo manualmente a <strong>${EMAIL_CONFIG.ownerEmail}</strong></p>
+    </div>`;
+  } else {
+    statusMsg = `<div style="margin-top:1.2rem;padding:0.85rem 1rem;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:var(--radius-md);display:flex;gap:0.6rem;align-items:flex-start;">
+      <span style="color:var(--green);flex-shrink:0;margin-top:0.1rem;">${okIcon}</span>
+      <p style="font-size:0.85rem;color:var(--green);margin:0">Tu información ha sido enviada correctamente a nuestro equipo. Recibirás noticias pronto.</p>
+    </div>`;
+  }
+
+  let backendMsg = '';
+  if (backendOk && backendInfo) {
+    backendMsg = `<div style="margin-top:0.8rem;padding:0.85rem 1rem;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:var(--radius-md);display:flex;gap:0.6rem;align-items:flex-start;">
+      <span style="color:var(--primary);flex-shrink:0;margin-top:0.1rem;">${okIcon}</span>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin:0">Respaldo guardado en el servidor: <strong>${escapeHtml(backendInfo.path || '')}</strong></p>
+    </div>`;
+  } else if (backendError) {
+    backendMsg = `<div style="margin-top:0.8rem;padding:0.85rem 1rem;background:var(--accent-light);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);display:flex;gap:0.6rem;align-items:flex-start;">
+      <span style="color:var(--accent);flex-shrink:0;margin-top:0.1rem;">${warnIcon}</span>
+      <p style="font-size:0.85rem;color:var(--accent);margin:0">No se pudo guardar el respaldo en el servidor: ${escapeHtml(backendError)}</p>
+    </div>`;
+  }
+
+  container.innerHTML = `
+    <div class="success-screen">
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Formulario completado</h2>
+      <p>Hemos recibido toda la información de <strong>${escapeHtml(nombreNegocio || EMAIL_CONFIG.projectName)}</strong>.
+         Nuestro equipo la revisará para configurar tu asistente de IA personalizado.</p>
+      ${statusMsg}
+      ${backendMsg}
+      <button class="btn btn-primary" style="margin-top:1.5rem" onclick="downloadPDF()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar PDF
+      </button>
+      <button type="button" onclick="restartForm()" style="display:block;margin:1rem auto 0;background:none;border:none;color:var(--text-dim);font-size:0.8rem;text-decoration:underline;cursor:pointer;font-family:inherit;">¿Necesitas completar otro formulario?</button>
+    </div>
+  `;
+}
+
+function restartForm() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  window.location.reload();
+}
+
+function downloadPDF() {
+  try {
+    const doc = generatePDF();
+    doc.save(`reservity-${(answers.c1 || 'formulario').replace(/\s+/g, '-').toLowerCase()}.pdf`);
+  } catch(err) {
+    console.error('PDF download error:', err);
+    // Fallback JSON
+    const data = {};
+    QUESTIONS.forEach(q => {
+      data[q.id] = { question: q.q, answer: answers[q.id] || '' };
+    });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `reservity-${(answers.c1 || 'formulario').replace(/\s+/g, '-').toLowerCase()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+/* ===== Escape helpers ===== */
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+function escapeAttr(str) {
+  return (str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ===== Selector de tipo de negocio ===== */
+function renderTypeCards() {
+  const wrap = document.getElementById('typeCards');
+  wrap.innerHTML = BUSINESS_TYPES.map(t => `
+    <div class="type-card" onclick="chooseBusinessType('${t.id}')">
+      <div class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${t.iconPath}</svg></div>
+      <div class="type-text">
+        <div class="type-label">${escapeHtml(t.label)}</div>
+        <div class="type-desc">${escapeHtml(t.desc)}</div>
+      </div>
+      <div class="type-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  `).join('');
+}
+
+function chooseBusinessType(type) {
+  buildFormForType(type);
+  saveAnswers();
+
+  const minutes = Math.max(5, Math.ceil(QUESTIONS.length / 5));
+  document.getElementById('introQuestionCount').textContent = QUESTIONS.length;
+  document.getElementById('introTimeEstimate').textContent = `~${minutes} minutos`;
+
+  goToSlide2();
+}
+
+function goToSlide2() {
+  const s1 = document.getElementById('introSlide1');
+  const s2 = document.getElementById('introSlide2');
+  s1.classList.add('hidden');
+  setTimeout(() => { s1.style.display = 'none'; s2.classList.remove('hidden'); }, 500);
+}
+
+function dismissIntro() {
+  const s2 = document.getElementById('introSlide2');
+  const main = document.getElementById('mainWrapper');
+  s2.classList.add('hidden');
+  setTimeout(() => {
+    s2.style.display = 'none';
+    main.style.display = '';
+    current = getInitialQuestionIndex();
+    renderQuestion();
+  }, 500);
+}
+
+/* ===== Init =====
+   El menú de tipo de negocio SIEMPRE se muestra al entrar, salvo que la URL
+   traiga ?type=... explícito (link directo). Las respuestas guardadas en
+   localStorage solo se precargan cuando el usuario elige su tipo; nunca
+   saltan el menú por sí solas.
+   Excepción: si el formulario ya se envió (restoredCompletion), una recarga
+   de la página NO debe regresar al selector de tipo de negocio; se vuelve a
+   mostrar la pantalla de éxito (ver restartForm() para empezar de nuevo). */
+buildFileWidgets();
+
+if (restoredCompletion) {
+  buildFormForType(restoredCompletion.businessType);
+  document.getElementById('introSlide1').style.display = 'none';
+  document.getElementById('introSlide2').style.display = 'none';
+  document.getElementById('mainWrapper').style.display = '';
+  showSuccess(true, false, '', restoredCompletion.nombreNegocio, false, null, '');
+} else if (explicitBusinessType) {
+  buildFormForType(explicitBusinessType);
+  document.getElementById('introSlide1').style.display = 'none';
+  document.getElementById('introSlide2').style.display = 'none';
+  document.getElementById('mainWrapper').style.display = '';
+  current = getInitialQuestionIndex();
+  renderQuestion();
+} else {
+  renderTypeCards();
+}
+</script>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init(EMAIL_CONFIG.publicKey);
+  }
+</script>
+
+</body>
+</html>

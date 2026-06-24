@@ -1,0 +1,30 @@
+.DS_Store
+
+# Vercel
+.vercel
+
+# Local tooling
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode
+
+# Blog bot secrets and runtime files
+.env.blogbot
+.env.blogbot.*
+!.env.blogbot.example
+logs/
+
+# Reservity agentic runtime snapshots
+reservity_agentic/storage/meta_oauth/**
+!reservity_agentic/storage/meta_oauth/
+!reservity_agentic/storage/meta_oauth/.gitkeep
+
+# Backend del formulario (PDF + ngrok)
+.env
+!.env.example
+backend/output/

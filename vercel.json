@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/api/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/(.*)", "dest": "https://leonor-unviewed-jeff.ngrok-free.dev/$2?tenant=$1" },
+    { "src": "/api/(.*)", "dest": "https://leonor-unviewed-jeff.ngrok-free.dev/$1" },
+    { "src": "/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/assets/(.*)", "dest": "/crm/$1/dist/assets/$2" },
+    { "src": "/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/avatars/(.*)", "dest": "/crm/$1/dist/avatars/$2" },
+    { "src": "/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/?", "dest": "/crm/$1/dist/index.html" },
+    { "src": "/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/(.*)", "dest": "/crm/$1/dist/index.html" },
+    { "src": "/crm/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/assets/(.*)", "dest": "/crm/$1/dist/assets/$2" },
+    { "src": "/crm/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/avatars/(.*)", "dest": "/crm/$1/dist/avatars/$2" },
+    { "src": "/crm/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/?", "dest": "/crm/$1/dist/index.html" },
+    { "src": "/crm/(ad-focus|casa-laguna-ctz|casa-laguna-tamp|centro-calea|el-lindero|poke-burrito|synaptiq)/(.*)", "dest": "/crm/$1/dist/index.html" },
+    { "src": "/blog/?", "dest": "/blog/index.html" },
+    { "src": "/blog/(.*)", "dest": "/blog/$1" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

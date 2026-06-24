@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="description" content="Plataforma de reservas y atención al cliente con inteligencia artificial. WhatsApp, Instagram, Messenger y Web Widget en un solo lugar." />
+  <meta name="theme-color" content="#07070e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Reservity — Reservas Inteligentes con IA</title>
+  <base href="/" />
+  <link rel="icon" href="/assets/reservity-logo.svg?v=1" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/reservity-logo.svg?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/adfocus_logo.png" as="image" />
+  <link rel="preload" href="/assets/Lindero_logo.png" as="image" />
+  <link rel="preload" href="/assets/pokeburrito_logo.png" as="image" />
+  <link rel="preload" href="/assets/casa_laguna_logo.png" as="image" />
+  <link rel="preload" href="/assets/centro_calea_logo.png" as="image" />
+  <link rel="stylesheet" href="https://widgetres.vercel.app/style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg1)" />
+          <path d="M9 11h14M9 16h9M9 21h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22" cy="21" r="3.5" fill="#34d399"/>
+          <defs>
+            <linearGradient id="lg1" x1="1" y1="1" x2="31" y2="31">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Reservity<em class="logo-ai">AI</em></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link">Características</a>
+        <a href="#integrations" class="nav-link">Integraciones</a>
+        <a href="#howitworks" class="nav-link">Cómo funciona</a>
+        <a href="#pricing" class="nav-link">Precios</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost open-login">Iniciar sesión</a>
+        <a href="#" class="btn btn-primary open-register">
+          Registrarse
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Características</a>
+      <a href="#integrations">Integraciones</a>
+      <a href="#howitworks">Cómo funciona</a>
+      <a href="#pricing">Precios</a>
+      <div class="mobile-actions">
+        <a href="#" class="btn btn-ghost open-login">Iniciar sesión</a>
+        <a href="#" class="btn btn-primary open-register">Registrarse</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="oauth-success-wrap" id="metaOauthNotice" hidden aria-live="polite">
+    <div class="container">
+      <div class="oauth-success-card" role="status" aria-atomic="true">
+        <div class="oauth-success-badge" aria-hidden="true">✓</div>
+        <div class="oauth-success-copy">
+          <p class="oauth-success-kicker">Conexion Meta completada</p>
+          <h2>Proceso completado correctamente</h2>
+          <p data-oauth-message>Un asesor de Reservity se comunicara a la brevedad para finalizar tu activacion.</p>
+          <p class="oauth-success-detail" data-oauth-detail></p>
+        </div>
+        <button type="button" class="oauth-success-close" id="metaOauthNoticeClose" aria-label="Cerrar aviso de conexion">Cerrar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <div class="hero-glow g3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- LEFT: copy -->
+        <div class="hero-content animate-on-scroll">
+            <h1 class="hero-title">
+            Gestiona reservas,<br>
+            <span class="hero-accent">automatiza la atención</span>
+          </h1>
+
+          <p class="hero-desc">
+            Reservity conecta tu negocio con tus clientes por <strong>WhatsApp, Instagram, Messenger</strong> y tu web — con un asistente IA que trabaja <strong>24 horas, 7 días a la semana</strong> y confirma reservas sin intervención humana.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary btn-lg open-register">
+              Empezar gratis
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#" class="btn btn-outline btn-lg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Ver demo
+            </a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: chat window -->
+        <div class="hero-visual">
+          <div class="mockup-wrapper">
+            <div class="mockup-glow"></div>
+
+            <!-- Clean chat card — no browser chrome, no sidebar -->
+            <div class="mockup-card">
+              <div class="m-chat">
+                <div class="m-chat-header">
+                  <div class="m-user">
+                    <div class="m-avatar">M</div>
+                    <div>
+                      <div class="m-name">María García</div>
+                      <div class="m-channel">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        WhatsApp
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ai-badge">
+                    <span class="ai-dot"></span> IA activa
+                  </div>
+                </div>
+
+                <div class="m-messages">
+                  <div class="msg user-msg">Hola, quiero reservar para mañana</div>
+                  <div class="msg bot-msg">
+                    <div class="bot-label">IA</div>
+                    <div class="bot-bubble">¡Hola María! ¿Para cuántas personas y a qué hora?</div>
+                  </div>
+                  <div class="msg user-msg">Somos 4, a las 21:00</div>
+                  <div class="msg bot-msg">
+                    <div class="bot-label">IA</div>
+                    <div class="bot-bubble">
+                      Perfecto, tengo mesa en la terraza para 4 el martes a las 21:00.
+                      <div class="confirm-btn">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Confirmar reserva
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="m-typing">
+                  <div class="td"></div>
+                  <div class="td"></div>
+                  <div class="td"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating confirmation toast -->
+            <div class="hero-toast">
+              <div class="hero-toast-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="hero-toast-text">
+                <strong>Reserva confirmada</strong>
+                <span>Mesa terraza · 4 personas · 21:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== CLIENTS MARQUEE ===== -->
+  <section class="clients">
+    <div class="clients-label">Negocios que confían en Reservity</div>
+    <div class="clients-fade">
+      <div class="marquee-track">
+
+        <div class="marquee-set" aria-hidden="false">
+          <div class="client-logo">
+            <img src="assets/adfocus_logo.png" alt="AdFocus" width="2181" height="501" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo">
+            <img src="assets/Lindero_logo.png" alt="El Lindero" class="logo-lg" width="1280" height="1280" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo">
+            <img src="assets/pokeburrito_logo.png" alt="PokeBurrito" width="1867" height="560" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo logo-screen">
+            <img src="assets/casa_laguna_logo.png" alt="Casa Laguna" class="logo-md" width="1200" height="1200" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo logo-screen">
+            <img src="assets/centro_calea_logo.png" alt="Centro Calea" class="logo-sm" width="562" height="444" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+        </div>
+
+        <div class="marquee-set" aria-hidden="true">
+          <div class="client-logo">
+            <img src="assets/adfocus_logo.png" alt="" width="2181" height="501" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo">
+            <img src="assets/Lindero_logo.png" alt="" class="logo-lg" width="1280" height="1280" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo">
+            <img src="assets/pokeburrito_logo.png" alt="" width="1867" height="560" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo logo-screen">
+            <img src="assets/casa_laguna_logo.png" alt="" class="logo-md" width="1200" height="1200" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+          <div class="client-logo logo-screen">
+            <img src="assets/centro_calea_logo.png" alt="" class="logo-sm" width="562" height="444" loading="eager">
+          </div>
+          <div class="client-divider"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header section-header-left animate-on-scroll">
+        <h2>Todo lo que necesitas</h2>
+        <p>Desde la primera consulta hasta la confirmación, Reservity automatiza y gestiona todo el proceso.</p>
+      </div>
+
+      <div class="features-list">
+
+        <div class="feat-row feat-row-featured animate-on-scroll">
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-indigo">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/><path d="M8.5 9.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M3 20a9 9 0 0 1 18 0"/>
+              </svg>
+            </div>
+            <div class="feat-row-header">
+              <h3>Asistente IA 24/7</h3>
+            </div>
+          </div>
+          <p class="feat-row-desc">Nuestro bot responde preguntas, gestiona reservas y atiende a clientes en cualquier momento, sin intervención humana. Aprende de tu negocio con tecnología RAG.</p>
+        </div>
+
+        <div class="feat-row animate-on-scroll">
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-amber">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+              </svg>
+            </div>
+            <h3>Motor de Reservas</h3>
+          </div>
+          <p class="feat-row-desc">Sistema completo con confirmaciones automáticas, recordatorios y control de disponibilidad en tiempo real. Nunca más una doble reserva.</p>
+        </div>
+
+        <div class="feat-row animate-on-scroll">
+
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-green">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Multicanal Unificado</h3>
+          </div>
+          <p class="feat-row-desc">WhatsApp, Instagram, Facebook Messenger y Web Widget en un único panel. Todos tus clientes, una sola interfaz, cero conversaciones perdidas.</p>
+        </div>
+
+        <div class="feat-row animate-on-scroll">
+
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-purple">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Mapas Interactivos</h3>
+          </div>
+          <p class="feat-row-desc">Editor visual de planta para diseñar zonas y mesas de tu local. El sistema asigna mesas automáticamente según disponibilidad y preferencias.</p>
+        </div>
+
+        <div class="feat-row animate-on-scroll">
+
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>CRM & Agentes Humanos</h3>
+          </div>
+          <p class="feat-row-desc">Cuando la IA necesita apoyo, transfiere la conversación a un agente con todo el contexto. Handoff sin fricción, experiencia de cliente perfecta.</p>
+        </div>
+
+        <div class="feat-row animate-on-scroll">
+
+          <div class="feat-row-title">
+            <div class="feat-icon-wrap fi-orange">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>Analytics en Tiempo Real</h3>
+          </div>
+          <p class="feat-row-desc">Métricas de reservas, satisfacción, tiempos de respuesta y rendimiento del bot. Datos que impulsan mejores decisiones de negocio.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTEGRATIONS ===== -->
+  <section class="integrations" id="integrations">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Conecta todos tus canales</h2>
+        <p>Gestiona todas las conversaciones desde un único lugar, independientemente del canal donde tus clientes prefieran escribirte.</p>
+      </div>
+
+      <div class="channels-strip">
+        <div class="chs-item ch-wa">
+          <div class="chs-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </div>
+          <div class="chs-info">
+            <span class="chs-name">WhatsApp</span>
+            <span class="chs-note">Business API oficial</span>
+          </div>
+        </div>
+        <div class="chs-sep"></div>
+        <div class="chs-item ch-ig">
+          <div class="chs-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </div>
+          <div class="chs-info">
+            <span class="chs-name">Instagram</span>
+            <span class="chs-note">DMs y comentarios</span>
+          </div>
+        </div>
+        <div class="chs-sep"></div>
+        <div class="chs-item ch-fb">
+          <div class="chs-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111S18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
+          </div>
+          <div class="chs-info">
+            <span class="chs-name">Messenger</span>
+            <span class="chs-note">Facebook Messenger</span>
+          </div>
+        </div>
+        <div class="chs-sep"></div>
+        <div class="chs-item ch-web">
+          <div class="chs-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="chs-info">
+            <span class="chs-name">Web Widget</span>
+            <span class="chs-note">Chat en tu sitio</span>
+          </div>
+        </div>
+        <div class="chs-sep"></div>
+        <div class="chs-item ch-api">
+          <div class="chs-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="chs-info">
+            <span class="chs-name">API REST</span>
+            <span class="chs-note">Canal propio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how" id="howitworks">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>En marcha en minutos</h2>
+        <p>Sin complicaciones técnicas. Reservity está diseñado para que cualquier negocio empiece rápido y escale sin límites.</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step animate-on-scroll">
+          <div class="step-icon-wrap si-indigo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3>Configura tu negocio</h3>
+          <p>Define zonas, mesas, horarios y carga la información de tu negocio. El asistente aprende de todo ello.</p>
+        </div>
+
+        <div class="step-arrow">
+          <svg viewBox="0 0 40 16" fill="none" width="40" height="16">
+            <path d="M0 8h32" stroke="rgba(129,140,248,0.3)" stroke-width="1.5"/>
+            <path d="M28 4l4 4-4 4" stroke="rgba(129,140,248,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="step animate-on-scroll">
+          <div class="step-icon-wrap si-amber">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3>Activa el asistente IA</h3>
+          <p>Conecta tus canales y activa el bot. La IA empieza a responder y a confirmar reservas automáticamente al instante.</p>
+        </div>
+
+        <div class="step-arrow">
+          <svg viewBox="0 0 40 16" fill="none" width="40" height="16">
+            <path d="M0 8h32" stroke="rgba(129,140,248,0.3)" stroke-width="1.5"/>
+            <path d="M28 4l4 4-4 4" stroke="rgba(129,140,248,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="step animate-on-scroll">
+          <div class="step-icon-wrap si-green">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Gestiona todo en un lugar</h3>
+          <p>Monitoriza conversaciones, revisa reservas, consulta métricas y toma el control cuando lo necesites desde tu panel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Planes para cada tamaño de negocio</h2>
+        <p>Elige el plan que mejor se ajuste a tu negocio. Sin permanencias ni sorpresas en la factura.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="price-card animate-on-scroll">
+          <div class="pc-header">
+            <div class="pc-plan">Starter</div>
+            <div class="pc-price"><sup>$</sup><span>129</span></div>
+            <div class="pc-period">USD por mes</div>
+          </div>
+          <ul class="pc-features">
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Widget web</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Motor de reservas</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>CRM</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Asistente IA 24/7 (estándar)</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Límite de reservas: 300/mes</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>WhatsApp + Instagram + Messenger</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>IA avanzada con RAG</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Transición a agente humano</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Mapas interactivos</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Analytics en tiempo real</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-full open-register">Empezar con Starter</a>
+        </div>
+
+        <!-- Pro (featured) -->
+        <div class="price-card price-featured animate-on-scroll">
+          <div class="pc-popular">Más popular</div>
+          <div class="pc-header">
+            <div class="pc-plan">Pro</div>
+            <div class="pc-price"><sup>$</sup><span>169</span></div>
+            <div class="pc-period">USD por mes</div>
+          </div>
+          <ul class="pc-features">
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Widget web</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>WhatsApp + Instagram + Messenger</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Motor de reservas</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>CRM</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Asistente IA 24/7</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>IA avanzada con RAG</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Transición a agente humano</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Mapas interactivos</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Analytics en tiempo real</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Límite de reservas: ilimitadas</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-full open-register">Empezar con Pro</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="price-card animate-on-scroll">
+          <div class="pc-header">
+            <div class="pc-plan">Enterprise</div>
+            <div class="pc-price pc-custom">Custom</div>
+            <div class="pc-period">Habla con nosotros</div>
+          </div>
+          <ul class="pc-features">
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Locales ilimitados</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Todos los canales + API</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>IA personalizada</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Agentes ilimitados</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Soporte dedicado 24/7</li>
+          </ul>
+          <a href="https://wa.me/528333017769" target="_blank" class="btn btn-outline btn-full">Contactar ventas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="cta-banner">
+    <div class="cta-bg">
+      <div class="cta-glow"></div>
+    </div>
+    <div class="container">
+      <div class="cta-inner animate-on-scroll">
+        <h2>¿Listo para transformar tu negocio?</h2>
+        <p>Únete a más de 500 negocios que ya automatizan sus reservas y atención al cliente con Reservity.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary btn-xl open-register">
+            Comenzar gratis
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://wa.me/528333017769" target="_blank" class="btn btn-ghost btn-xl">Hablar con ventas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo footer-logo">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+              <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg2)"/>
+              <path d="M9 11h14M9 16h9M9 21h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22" cy="21" r="3.5" fill="#34d399"/>
+              <defs>
+                <linearGradient id="lg2" x1="1" y1="1" x2="31" y2="31">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#818cf8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>Reservity<em class="logo-ai">AI</em></span>
+          </a>
+          <p>La plataforma de reservas y atención al cliente con IA para negocios que quieren crecer.</p>
+          <div class="footer-social">
+            <a href="#" class="soc-btn" aria-label="X / Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.252 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/reservity.ai/" target="_blank" class="soc-btn" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61581588786575" target="_blank" class="soc-btn" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/528333017769" target="_blank" class="soc-btn" aria-label="WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Producto</h5>
+            <a href="#">Características</a>
+            <a href="#">Integraciones</a>
+            <a href="#">Precios</a>
+            <a href="#">Changelog</a>
+            <a href="#">Roadmap</a>
+          </div>
+          <div class="footer-col">
+            <h5>Recursos</h5>
+            <a href="#">Documentación</a>
+            <a href="#">API Reference</a>
+            <a href="#">Blog</a>
+            <a href="#">Casos de uso</a>
+            <a href="#">Comunidad</a>
+          </div>
+          <div class="footer-col">
+            <h5>Empresa</h5>
+            <a href="#">Sobre nosotros</a>
+            <a href="#">Trabaja con nosotros</a>
+            <a href="#">Prensa</a>
+            <a href="#">Contacto</a>
+            <a href="#">Partners</a>
+          </div>
+          <div class="footer-col">
+            <h5>Legal</h5>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos de uso</a>
+            <a href="#">Cookies</a>
+            <a href="#">GDPR</a>
+            <a href="#">Seguridad</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Reservity. Todos los derechos reservados.</span>
+        <span class="footer-love">Hecho con ♥ para negocios que cuidan a sus clientes</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== REGISTRATION MODAL ===== -->
+  <div class="reg-overlay" id="regOverlay">
+    <div class="reg-modal">
+      <button class="reg-close" id="regClose" aria-label="Cerrar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="reg-header">
+        <h2>Crea tu cuenta en Reservity</h2>
+        <p>Completa tus datos y te ayudamos a empezar en minutos.</p>
+      </div>
+
+      <form class="reg-form" id="regForm" novalidate>
+        <!-- Contact info -->
+        <div class="reg-section-title">Información de contacto</div>
+        <div class="reg-row">
+          <div class="reg-field">
+            <label for="regName">Nombre completo</label>
+            <input type="text" id="regName" placeholder="Ej. María García" required />
+          </div>
+          <div class="reg-field">
+            <label for="regEmail">Correo electrónico</label>
+            <input type="email" id="regEmail" placeholder="maria@empresa.com" required />
+          </div>
+        </div>
+        <div class="reg-row">
+          <div class="reg-field">
+            <label for="regPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="regPhone" placeholder="+52 55 1234 5678" />
+          </div>
+          <div class="reg-field">
+            <label for="regCountry">País</label>
+            <input type="text" id="regCountry" placeholder="Ej. México" />
+          </div>
+        </div>
+
+        <!-- Company info -->
+        <div class="reg-section-title">Información de tu empresa</div>
+        <div class="reg-row">
+          <div class="reg-field">
+            <label for="regCompany">Nombre de la empresa</label>
+            <input type="text" id="regCompany" placeholder="Ej. Restaurante La Terraza" required />
+          </div>
+          <div class="reg-field">
+            <label for="regLocales">Número de locales</label>
+            <select id="regLocales">
+              <option value="" disabled selected>Selecciona</option>
+              <option value="1">1 local</option>
+              <option value="2-5">2 – 5 locales</option>
+              <option value="6-10">6 – 10 locales</option>
+              <option value="11+">Más de 10 locales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <label>Giro de tu negocio</label>
+          <div class="reg-chips" id="regChips">
+            <button type="button" class="reg-chip" data-value="Restaurante">Restaurante</button>
+            <button type="button" class="reg-chip" data-value="Cafetería">Cafetería</button>
+            <button type="button" class="reg-chip" data-value="Bar / Antro">Bar / Antro</button>
+            <button type="button" class="reg-chip" data-value="Salón de belleza">Salón de belleza</button>
+            <button type="button" class="reg-chip" data-value="Barbería">Barbería</button>
+            <button type="button" class="reg-chip" data-value="Spa / Wellness">Spa / Wellness</button>
+            <button type="button" class="reg-chip" data-value="Clínica / Consultorio">Clínica / Consultorio</button>
+            <button type="button" class="reg-chip" data-value="Hotel / Hospedaje">Hotel / Hospedaje</button>
+            <button type="button" class="reg-chip" data-value="Gimnasio / Estudio">Gimnasio / Estudio</button>
+            <button type="button" class="reg-chip" data-value="Coworking">Coworking</button>
+            <button type="button" class="reg-chip reg-chip-other" data-value="__other">Otro</button>
+          </div>
+          <input type="text" id="regGiroOther" class="reg-giro-other" placeholder="Escribe el giro de tu negocio…" style="display:none" />
+        </div>
+
+        <div class="reg-row">
+          <div class="reg-field">
+            <label for="regClients">Clientes aproximados por mes</label>
+            <select id="regClients">
+              <option value="" disabled selected>Selecciona</option>
+              <option value="1-100">1 – 100</option>
+              <option value="100-500">100 – 500</option>
+              <option value="500-1000">500 – 1,000</option>
+              <option value="1000-5000">1,000 – 5,000</option>
+              <option value="5000+">Más de 5,000</option>
+            </select>
+          </div>
+          <div class="reg-field">
+            <label for="regPlan">Plan de interés</label>
+            <select id="regPlan">
+              <option value="" disabled selected>Selecciona</option>
+              <option value="Starter">Starter — $129 USD/mes</option>
+              <option value="Pro">Pro — $169 USD/mes</option>
+              <option value="Enterprise">Enterprise — Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg reg-submit">
+          Enviar información
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="reg-oauth-block" id="regOauthBlock" hidden>
+          <div class="reg-oauth-pill">Paso 2 · Conectar Facebook</div>
+          <h3>Conecta tu negocio y activa el bot multicanal</h3>
+          <p>
+            Al continuar, te redirigiremos a una ventana segura de Facebook para conceder los permisos
+            necesarios y enlazar Messenger e Instagram con tu cuenta de Reservity.
+          </p>
+
+          <ul class="reg-oauth-list">
+            <li>Leer y responder mensajes desde tu página.</li>
+            <li>Sincronizar conversaciones de Messenger e Instagram Business.</li>
+            <li>Administrar metadatos para operar el bot automáticamente.</li>
+          </ul>
+
+          <p class="reg-oauth-note">
+            Solo usaremos estos permisos para la operación del bot en tu negocio. Puedes revocarlos desde Meta cuando quieras.
+          </p>
+
+          <div class="reg-oauth-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="regOauthContinue">
+              Ir a permisos de Facebook
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" id="regOauthBack">
+              Revisar datos
+            </button>
+          </div>
+
+          <p class="reg-oauth-status" id="regOauthStatus" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="reg-overlay" id="loginOverlay">
+    <div class="reg-modal login-modal">
+      <button class="reg-close" id="loginClose" aria-label="Cerrar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="reg-header">
+        <h2>Inicia sesión en <span class="gradient-text">Reservity</span></h2>
+        <p>Selecciona tu negocio para ingresar a tu CRM.</p>
+      </div>
+
+      <form class="reg-form" id="loginForm" novalidate>
+        <div class="reg-field">
+          <div class="login-business-picker" id="loginBusinessPicker">
+            <div class="login-search-wrap">
+              <svg class="login-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input
+                type="text"
+                id="loginBusinessSearch"
+                class="login-search-input"
+                placeholder="Escribe para buscar tu negocio"
+                autocomplete="off"
+              />
+            </div>
+
+            <input type="hidden" id="loginBusiness" required />
+
+            <div class="login-business-list" id="loginBusinessList" role="listbox" aria-label="Restaurantes disponibles">
+              <button type="button" class="login-business-option" data-slug="ad-focus">AdFocus</button>
+              <button type="button" class="login-business-option" data-slug="casa-laguna-ctz">Casa Laguna Coatzacoalcos</button>
+              <button type="button" class="login-business-option" data-slug="casa-laguna-tamp">Casa Laguna Tampico</button>
+              <button type="button" class="login-business-option" data-slug="centro-calea">Centro Calea</button>
+              <button type="button" class="login-business-option" data-slug="el-lindero">El Lindero</button>
+              <button type="button" class="login-business-option" data-slug="poke-burrito">PokeBurrito</button>
+              <button type="button" class="login-business-option" data-slug="synaptiq">SynaptiQ</button>
+            </div>
+
+            <p class="login-business-empty" id="loginBusinessEmpty" style="display:none">No encontramos coincidencias.</p>
+          </div>
+        </div>
+
+        <div class="login-error" id="loginError" style="display:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          Selecciona un negocio para continuar.
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg reg-submit">
+          Entrar al CRM
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  
+  <!-- OAuth Backend URL Configuration -->
+  <script>
+    (function() {
+      // Default to ngrok tunnel for backend OAuth
+      const DEFAULT_AUTH_BASE = 'https://leonor-unviewed-jeff.ngrok-free.dev';
+      const DEFAULT_AGENTIC_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:8100'
+        : window.location.origin;
+      const DEFAULT_OAUTH_SUCCESS_URL = 'https://www.reservity.net/';
+      
+      // Allow override via body data-attribute or window variable set by parent
+      const customBase = (document.body.dataset.metaAuthBase || window.RESERVITY_META_AUTH_BASE || '').trim();
+      const customAgenticBase = (document.body.dataset.agenticBase || window.RESERVITY_AGENTIC_BASE || '').trim();
+      const customSuccessUrl = (document.body.dataset.oauthSuccessUrl || window.RESERVITY_OAUTH_SUCCESS_URL || '').trim();
+      
+      window.RESERVITY_META_AUTH_BASE = customBase || DEFAULT_AUTH_BASE;
+      window.RESERVITY_AGENTIC_BASE = customAgenticBase || DEFAULT_AGENTIC_BASE;
+      window.RESERVITY_OAUTH_SUCCESS_URL = customSuccessUrl || DEFAULT_OAUTH_SUCCESS_URL;
+      
+      // Debug log
+      console.log('[OAuth] RESERVITY_META_AUTH_BASE configured:', window.RESERVITY_META_AUTH_BASE);
+      console.log('[OAuth] RESERVITY_AGENTIC_BASE configured:', window.RESERVITY_AGENTIC_BASE);
+      console.log('[OAuth] RESERVITY_OAUTH_SUCCESS_URL configured:', window.RESERVITY_OAUTH_SUCCESS_URL);
+    })();
+  </script>
+  
+  <script src="app.js"></script>
+  <script src="https://widgetres.vercel.app/widget.iife.js"></script>
+</body>
+</html>

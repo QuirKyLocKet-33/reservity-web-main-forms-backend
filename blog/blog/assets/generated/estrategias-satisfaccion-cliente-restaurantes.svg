@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+  <title id="t">Estrategias Efectivas para Incrementar la Satisfacción del Cliente en Restaurantes</title>
+  <desc id="d">Mejora la experiencia del cliente en tu restaurante.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#164e63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="170" cy="580" r="130" fill="rgba(255,255,255,0.08)"/>
+  <rect x="72" y="92" width="1056" height="516" rx="28" fill="rgba(8,12,24,0.35)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="120" y="210" fill="#c7d2fe" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">Reservity Blog</text>
+  <text x="120" y="280" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800">Estrategias Efectivas para Incrementar l</text>
+  <text x="120" y="350" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500">empty restaurant table with elegant tableware, soft lighting, inviting decor</text>
+  <text x="120" y="430" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="28">Mejora la experiencia del cliente en tu restaurante.</text>
+</svg>
